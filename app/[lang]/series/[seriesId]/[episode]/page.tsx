@@ -17,6 +17,7 @@ interface EpisodeRow {
   author_id: string | null;
   published_at: string | null;
   language: string | null;
+  category: string | null;
 }
 
 interface SeriesRow {
@@ -39,7 +40,7 @@ async function loadEpisode(seriesId: string, epNum: number) {
   if (!s) return { supabase, series: null, episode: null };
   const { data: ep } = await supabase
     .from("posts")
-    .select("id, slug, title, content, episode_number, author_id, published_at, language, post_images(storage_path)")
+    .select("id, slug, title, content, episode_number, author_id, published_at, language, category, post_images(storage_path)")
     .eq("series_id", seriesId)
     .eq("episode_number", epNum)
     .eq("status", "published")
@@ -124,6 +125,23 @@ export default async function EpisodePage({
         .maybeSingle()
     : { data: null };
 
+  // Related stories in the same category + language, for readers and
+  // crawlers. (The episode's canonical /posts/<slug> reader already shows
+  // this block; the episode view gets the same cross-links.)
+  let related: { id: string; slug: string | null; title: string; language: string }[] = [];
+  if (episode.category) {
+    const { data: relatedRows } = await supabase
+      .from("posts")
+      .select("id, slug, title, language")
+      .eq("status", "published")
+      .eq("category", episode.category)
+      .eq("language", episode.language)
+      .neq("id", episode.id)
+      .order("published_at", { ascending: false })
+      .limit(3);
+    related = (relatedRows ?? []) as { id: string; slug: string | null; title: string; language: string }[];
+  }
+
   // Article structured data. The canonical home of an episode is its
   // /posts/<slug> URL, so mainEntityOfPage points there.
   const base = SITE.url.replace(/\/$/, "");
@@ -206,6 +224,27 @@ export default async function EpisodePage({
             )}
           </div>
         </nav>
+
+        {related.length > 0 && (
+          <section className="mt-10">
+            <h2 className="text-xl font-bold">
+              {lang === "ur" ? "مزید کہانیاں" : "More stories"}
+            </h2>
+            <ul className="mt-3 space-y-2">
+              {related.map((r) => (
+                <li key={r.id}>
+                  <Link
+                    href={`/posts/${r.slug ?? r.id}`}
+                    lang={r.language}
+                    className="font-medium text-emerald-700 hover:underline dark:text-emerald-400"
+                  >
+                    {r.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </article>
     </>
   );

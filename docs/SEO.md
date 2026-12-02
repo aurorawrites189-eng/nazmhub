@@ -11,9 +11,13 @@ clean technical SEO, publish genuinely useful content, and measure.
 
 - [x] `metadata` export on `app/[lang]/layout.tsx`: title template
   (`%s · NazmHub`), description from `SITE.tagline`.
-- [x] `app/sitemap.ts`: static locale routes (`/`, `/feed`, `/kids`,
-  …) for `en` + `ur`; commented hook showing exactly where to add
-  dynamic `/posts/[id]` URLs once there's a live DB at request time.
+- [x] Static sitemaps in `public/` (`sitemap.xml`, `sitemap-posts.xml`,
+  `sitemap-series.xml`, `sitemap-index.xml`): post URLs are the canonical
+  `/posts/<slug>` form (never UUIDs) with fresh lastmods, regenerated from
+  the live site before every build by `scripts/generate-sitemaps.mjs`
+  (`prebuild` in `package.json`) — no secrets, it reads the live feed and
+  the site's own UUID→slug 308 redirects. Series lastmod is each series'
+  latest episode's publish date.
 - [x] `app/robots.ts`: allows `/`, disallows `/api/`, `/admin/`,
   `/dashboard`, `/write`, `/auth/`; advertises the sitemap.
 - [x] Semantic HTML, per-locale `<html lang dir>` (Urdu pages render

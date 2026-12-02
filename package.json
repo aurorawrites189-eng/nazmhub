@@ -20,6 +20,7 @@
   "name": "nazmhub",
   "private": true,
   "scripts": {
+    "prebuild": "node scripts/generate-sitemaps.mjs",
     "build": "next build",
     "dev": "next dev",
     "lint": "next lint",
