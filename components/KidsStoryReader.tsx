@@ -147,7 +147,7 @@ export function KidsStoryReader({
       <article
         lang={story.language}
         dir={story.language === "ur" ? "rtl" : "ltr"}
-        className="rounded-3xl border-2 border-violet-200 bg-white p-6 shadow-sm sm:p-10 dark:border-violet-800/40 dark:bg-neutral-900"
+        className={`rounded-3xl border-2 border-violet-200 bg-white p-6 shadow-sm sm:p-10 dark:border-violet-800/40 dark:bg-neutral-900 ${story.language === "ur" ? "font-urdu" : ""}`}
       >
         <div className="mb-4 flex flex-wrap gap-2">
           {story.categoryName && story.category && (
@@ -206,7 +206,7 @@ export function KidsStoryReader({
             ))}
           </div>
         ) : (
-          <div className={`${bodySize} whitespace-pre-wrap text-neutral-800 dark:text-neutral-100`}>
+          <div className={`${bodySize} whitespace-pre-wrap text-neutral-800 dark:text-neutral-100 ${story.language === "ur" ? "story-urdu" : ""}`}>
             {story.content}
           </div>
         )}

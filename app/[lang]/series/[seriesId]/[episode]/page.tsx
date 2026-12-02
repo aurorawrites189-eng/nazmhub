@@ -145,7 +145,11 @@ export default async function EpisodePage({
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <article className="mx-auto max-w-3xl px-4 py-8">
+      <article
+        lang={episode.language === "ur" ? "ur" : "en"}
+        dir={episode.language === "ur" ? "rtl" : "ltr"}
+        className="mx-auto max-w-3xl px-4 py-8"
+      >
         <Link
           href={`/series/${params.seriesId}`}
           className="text-sm font-medium text-indigo-700 underline dark:text-indigo-400"
@@ -170,7 +174,7 @@ export default async function EpisodePage({
           />
         )}
 
-        <div className="prose prose-neutral mt-6 max-w-none dark:prose-invert">
+        <div className={`prose prose-neutral mt-6 max-w-none dark:prose-invert ${episode.language === "ur" ? "story-urdu" : ""}`}>
           {paragraphs.map((para, i) => (
             <p key={i} className="whitespace-pre-wrap">
               {para}

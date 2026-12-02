@@ -23,3 +23,21 @@ body {
 [dir="rtl"] body {
   line-height: 2;
 }
+
+/* Urdu story text: Nastaliq needs generous line height or glyphs clip,
+   and long words must wrap instead of overflowing a phone screen.
+   Applied by the readers below whenever post.language === "ur". */
+.story-urdu {
+  font-family: var(--font-urdu, "Noto Nastaliq Urdu", "Noto Naskh Arabic", serif);
+  line-height: 2.2;
+  overflow-wrap: break-word;
+}
+.story-urdu p {
+  margin-bottom: 1.25rem;
+}
+/* Phones: keep Urdu body text comfortably large. */
+@media (max-width: 640px) {
+  .story-urdu {
+    font-size: 1.125rem; /* 18px */
+  }
+}

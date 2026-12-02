@@ -191,7 +191,11 @@ export default async function PostReaderPage({ params: _params }: PageParams) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <article className="mx-auto max-w-3xl px-4 py-8">
+      <article
+        lang={post.language === "ur" ? "ur" : "en"}
+        dir={post.language === "ur" ? "rtl" : "ltr"}
+        className="mx-auto max-w-3xl px-4 py-8"
+      >
       <ViewCounter postId={post.id} lang={lang} />
 
       <header>
@@ -257,7 +261,7 @@ export default async function PostReaderPage({ params: _params }: PageParams) {
         </figure>
       )}
 
-      <div className="prose prose-neutral mt-6 max-w-none dark:prose-invert">
+      <div className={`prose prose-neutral mt-6 max-w-none dark:prose-invert ${post.language === "ur" ? "story-urdu" : ""}`}>
         {bodyParagraphs.map((para: string, i: number) => (
           <p key={i} className="whitespace-pre-wrap">
             {para}

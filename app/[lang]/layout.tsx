@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Script from "next/script";
+import { Noto_Nastaliq_Urdu } from "next/font/google";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { SITE, type Locale } from "@/lib/site-config";
@@ -197,6 +198,16 @@ export async function generateMetadata({
   };
 }
 
+// Urdu stories: Noto Nastaliq Urdu, loaded once via next/font so every
+// Urdu story (present and future) renders in Nastaliq on any device,
+// with no extra request per page. Falls back to system Naskh if offline.
+const urduFont = Noto_Nastaliq_Urdu({
+  subsets: ["arabic"],
+  weight: ["400", "700"],
+  variable: "--font-urdu",
+  display: "swap",
+});
+
 // Google Analytics 4 (added Dec 2, 2026): GA4 account/property "NazmHub",
 // Property ID 566726172. Standard gtag.js tag.
 const GA_MEASUREMENT_ID = "G-4J6BXYWW3Z";
@@ -237,7 +248,7 @@ export default async function LangLayout({
       : null;
 
   return (
-    <html lang={lang} dir={localeDirections[lang]} suppressHydrationWarning>
+    <html lang={lang} dir={localeDirections[lang]} suppressHydrationWarning className={urduFont.variable}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <Script
