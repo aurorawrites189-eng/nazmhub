@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import Script from "next/script";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { SITE, type Locale } from "@/lib/site-config";
@@ -196,6 +197,10 @@ export async function generateMetadata({
   };
 }
 
+// Google Analytics 4 (added Dec 2, 2026): GA4 account/property "NazmHub",
+// Property ID 566726172. Standard gtag.js tag.
+const GA_MEASUREMENT_ID = "G-4J6BXYWW3Z";
+
 // Applies the saved (or system-preferred) theme before first paint so the
 // page doesn't flash the wrong color scheme.
 const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('nazmhub-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark');}}catch(e){}})();`;
@@ -235,6 +240,17 @@ export default async function LangLayout({
     <html lang={lang} dir={localeDirections[lang]} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+          strategy="afterInteractive"
+        />
+        <Script
+          id="google-analytics"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${GA_MEASUREMENT_ID}');`,
+          }}
+        />
         {websiteJsonLd && (
           <script
             type="application/ld+json"
