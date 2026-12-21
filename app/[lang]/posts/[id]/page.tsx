@@ -243,30 +243,49 @@ export default async function PostReaderPage({ params: _params }: PageParams) {
       )}
 
       {imageUrls.length > 0 && (
-        <figure className="mt-6 space-y-4">
-          {imageUrls.map((img) => (
-            <div key={img.id}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={img.url}
-                alt={img.alt_text ?? post.title}
-                className="w-full rounded-2xl object-cover"
-                loading="lazy"
-              />
-              {img.caption && (
-                <figcaption className="mt-1 text-center text-sm text-neutral-500">{img.caption}</figcaption>
-              )}
-            </div>
-          ))}
+        <figure className="mt-6">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={imageUrls[0].url}
+            alt={imageUrls[0].alt_text ?? post.title}
+            className="w-full rounded-2xl object-cover"
+            loading="lazy"
+          />
+          {imageUrls[0].caption && (
+            <figcaption className="mt-1 text-center text-sm text-neutral-500">{imageUrls[0].caption}</figcaption>
+          )}
         </figure>
       )}
 
       <div className={`prose prose-neutral mt-6 max-w-none dark:prose-invert ${post.language === "ur" ? "story-urdu" : ""}`}>
-        {bodyParagraphs.map((para: string, i: number) => (
-          <p key={i} className="whitespace-pre-wrap">
-            {para}
-          </p>
-        ))}
+        {bodyParagraphs.map((para: string, i: number) => {
+          // Remaining images are spread through the story instead of all
+          // sitting at the front: image k goes after roughly k/(count)
+          // of the paragraphs (e.g. 3 images: 2nd after 1/3, 3rd after 2/3).
+          const rest = imageUrls.slice(1);
+          const due = rest.filter(
+            (_, k) => i + 1 === Math.max(1, Math.floor((bodyParagraphs.length * (k + 1)) / imageUrls.length)),
+          );
+          return (
+            <div key={i}>
+              <p className="whitespace-pre-wrap">{para}</p>
+              {due.map((img) => (
+                <figure key={img.id} className="my-6">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={img.url}
+                    alt={img.alt_text ?? post.title}
+                    className="w-full rounded-2xl object-cover"
+                    loading="lazy"
+                  />
+                  {img.caption && (
+                    <figcaption className="mt-1 text-center text-sm text-neutral-500">{img.caption}</figcaption>
+                  )}
+                </figure>
+              ))}
+            </div>
+          );
+        })}
       </div>
 
       {Array.isArray(post.tags) && post.tags.length > 0 && (
