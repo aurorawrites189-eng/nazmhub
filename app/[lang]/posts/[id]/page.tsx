@@ -152,7 +152,39 @@ export default async function PostReaderPage({ params: _params }: PageParams) {
   // Reading is free for everyone — logged-out readers and search engines
   // see the full story. Login is only needed to interact (like, save,
   // follow, comment).
-  const bodyParagraphs = String(post.content).split(/\n{2,}/);
+  // Paragraphs: content may arrive with \n\n, \r\n\r\n, or single line
+  // breaks between paragraphs depending on how it was saved. Normalize
+  // all of them so the story always splits into real paragraphs and the
+  // spread images below land inside the story, never bunched at the end.
+  const normalizedBody = String(post.content)
+    .replace(/\\r\\n|\\n/g, "\n")
+    .replace(/\r\n?/g, "\n");
+  let bodyParagraphs = normalizedBody
+    .split(/\n[ \t]*\n+/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+  if (bodyParagraphs.length < 3 && normalizedBody.includes("\n")) {
+    bodyParagraphs = normalizedBody
+      .split(/\n+/)
+      .map((p) => p.trim())
+      .filter(Boolean);
+  }
+  if (bodyParagraphs.length < 3) {
+    // No usable line breaks at all: chunk by sentences into thirds so
+    // spread images still sit inside the story instead of at the end.
+    const sentences = normalizedBody
+      .trim()
+      .split(/(?<=[.!?۔؟])\s+/)
+      .filter(Boolean);
+    if (sentences.length >= 3) {
+      const third = Math.ceil(sentences.length / 3);
+      bodyParagraphs = [
+        sentences.slice(0, third).join(" "),
+        sentences.slice(third, third * 2).join(" "),
+        sentences.slice(third * 2).join(" "),
+      ].filter(Boolean);
+    }
+  }
 
   const imageUrls = (images ?? []).map((img: { id: string; storage_path: string; alt_text: string | null; caption: string | null }) => ({
     ...img,
