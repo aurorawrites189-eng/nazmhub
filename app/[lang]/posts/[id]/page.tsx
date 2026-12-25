@@ -11,6 +11,8 @@
  * via POST /api/posts/[id]/views — see that route for inflation caveats.
  */
 import type { Metadata } from "next";
+import { cache } from "react";
+import { cookies } from "next/headers";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { createClient, createAdminClient } from "@/lib/supabase/server";
@@ -33,7 +35,9 @@ interface PageParams {
 // resolves — and redirects to the slug URL below — so old links keep working.
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-async function loadPost(idOrSlug: string) {
+// cache(): generateMetadata + page share ONE post query per request
+// instead of loading the same row twice (Cloudflare CPU budget).
+const loadPost = cache(async (idOrSlug: string) => {
   const supabase = await createClient();
   const { data: bySlug } = await supabase
     .from("posts")
@@ -50,7 +54,7 @@ async function loadPost(idOrSlug: string) {
     .eq("id", idOrSlug)
     .maybeSingle();
   return { supabase, post: byId };
-}
+});
 
 export async function generateMetadata({ params: _params }: PageParams): Promise<Metadata> {
   const params = await _params;
@@ -124,9 +128,14 @@ export default async function PostReaderPage({ params: _params }: PageParams) {
     admin.from("comments").select("id", { count: "exact", head: true }).eq("post_id", post.id).eq("status", "visible"),
   ]);
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  // Anonymous readers skip the auth round-trip (no auth cookie = no user).
+  const cookieStore = await cookies();
+  const hasAuthCookie = cookieStore
+    .getAll()
+    .some((c) => c.name.startsWith("sb-") && c.name.includes("-auth-token"));
+  const user = hasAuthCookie
+    ? (await supabase.auth.getUser()).data.user
+    : null;
   let ageClass: string | null = null;
   let liked = false;
   let saved = false;

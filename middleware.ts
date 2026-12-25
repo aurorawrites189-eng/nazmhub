@@ -52,8 +52,17 @@ export default async function middleware(request: NextRequest) {
     return NextResponse.redirect(url, 301);
   }
 
-  // 1. Refresh the Supabase session cookie on every request.
-  const sessionResponse = await updateSession(request);
+  // 1. Refresh the Supabase session only for logged-in visitors (auth
+  //    cookie present). Anonymous readers/search engines skip the
+  //    Supabase auth round-trip entirely — this was burning the
+  //    Cloudflare Free-plan 10ms CPU budget on every request
+  //    (Dec 24-25, 2026 CPU-limit errors).
+  const hasAuthCookie = request.cookies
+    .getAll()
+    .some((c) => c.name.startsWith("sb-") && c.name.includes("-auth-token"));
+  const sessionResponse = hasAuthCookie
+    ? await updateSession(request)
+    : NextResponse.next({ request });
 
   const { pathname } = request.nextUrl;
 
@@ -137,7 +146,7 @@ export default async function middleware(request: NextRequest) {
     effectivePath.startsWith("/auth/") ||
     childApiAllowed;
 
-  if (childAllowed) return rewriteWithSession();
+  if (childAllowed || !hasAuthCookie) return rewriteWithSession();
 
   // 4. For everything else, look up the viewer's age_class. Anonymous
   // visitors are treated as adults here (RLS still filters what they see).
