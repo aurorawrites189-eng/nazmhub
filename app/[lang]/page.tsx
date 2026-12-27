@@ -100,6 +100,19 @@ export default async function HomePage({ params: _params }: { params: Promise<{ 
 
 
 
+
+      <section className="pb-16">
+        <h2 className="text-2xl font-black">Browse by Shelf</h2>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {[["Moral Stories","/kids"],["Bedtime Stories","/kids"],["Cliffhanger Serials","/series"],["Urdu Kahani","/feed"],["English Stories","/feed"],["Kids by Age","/kids"],["Latest Episodes","/series"],["All Stories","/feed"]].map(([n,h])=>(
+            <Link key={n} href={h} className="roshni-card p-5 font-bold hover:border-[#E9A13B]">{n} →</Link>
+          ))}
+        </div>
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
+          <div className="roshni-card p-6"><h3 className="text-xl font-black">Latest in English</h3><ul className="mt-3 space-y-2">{latest.filter(x=>x.language!=="ur").slice(0,5).map(x=><li key={x.id}><Link className="hover:underline" href={`/posts/${x.slug??x.id}`}>{x.title}</Link></li>)}</ul></div>
+          <div dir="rtl" lang="ur" className="roshni-card p-6"><h3 className="text-xl font-black">تازہ اردو کہانیاں</h3><ul className="mt-3 space-y-2">{latest.filter(x=>x.language==="ur").slice(0,5).map(x=><li key={x.id}><Link className="hover:underline" href={`/posts/${x.slug??x.id}`}>{x.title}</Link></li>)}</ul></div>
+        </div>
+      </section>
       <section className="grid gap-4 pb-16 md:grid-cols-3">
         <Link href="/kids" className="rounded-3xl bg-gradient-to-br from-[#6D4C9F] to-[#E9A13B] p-7 text-white">
           <p className="font-kids text-sm font-black uppercase tracking-widest">Kids</p>
