@@ -1,4 +1,27 @@
 {
+  "about": {
+    "intro": "NazmHub (نظم) is a home for writers and readers in Urdu and English. Publish your stories, articles, essays and poetry — or just come to read.",
+    "metaTitle": "About — Free Urdu & English Story Platform",
+    "sections": [
+      {
+        "body": "Write and read in Urdu and English, with full right-to-left support for Urdu. Switch languages anytime — your words stay yours.",
+        "heading": "Two languages, one home"
+      },
+      {
+        "body": "Stories, articles, essays, poetry, and everyday thoughts. From a two-line nazm to a long afsana, everything has a place here.",
+        "heading": "What you can publish"
+      },
+      {
+        "body": "A special shelf of stories reviewed by our team before young readers can see them. Safe, simple, and full of wonder.",
+        "heading": "Kids' Corner"
+      },
+      {
+        "body": "We protect original work and keep the space kind: clear rules, human-reviewed moderation, and a fair appeals process.",
+        "heading": "A respectful community"
+      }
+    ],
+    "title": "About NazmHub"
+  },
   "auth": {
     "backToLogin": "Back to log in",
     "birthYear": "Birth year",
@@ -48,6 +71,26 @@
     "save": "Save",
     "search": "Search"
   },
+  "contact": {
+    "intro": "The fastest way to reach us depends on what you need:",
+    "items": [
+      {
+        "body": "Every story page has a Report button. Our moderators review every report.",
+        "heading": "Report a story or comment"
+      },
+      {
+        "body": "If your work was removed or limited, you can appeal from your dashboard. A human reviews every appeal.",
+        "heading": "Appeal a moderation decision"
+      },
+      {
+        "body": "Manage your profile in Settings. For anything else, email us — our email address is coming soon.",
+        "heading": "Account and privacy questions"
+      }
+    ],
+    "metaTitle": "Contact",
+    "note": "We read everything, but we're a small team — please allow a few days for a reply.",
+    "title": "Contact Us"
+  },
   "dashboard": {
     "account": "Account",
     "active": "Active",
@@ -89,6 +132,15 @@
     "violations": "Violations & strikes",
     "withheld": "Withheld"
   },
+  "downloads": {
+    "badge": "Complete Book",
+    "downloadPdf": "Download PDF",
+    "emptyBody": "When a serial finishes all of its episodes, its complete book will appear here as a free PDF.",
+    "emptyTitle": "No completed books yet",
+    "readOnline": "Read Online",
+    "subtitle": "Every finished serial, gathered into one complete book — read it online or download the PDF free.",
+    "title": "Download Books"
+  },
   "empty": {
     "body": "Check back soon for new stories.",
     "title": "Nothing here yet"
@@ -103,11 +155,11 @@
     "title": "Explore stories"
   },
   "footer": {
-    "rights": "All rights reserved.",
-    "tagline": "Write. Read. Belong.",
     "about": "About",
+    "contact": "Contact",
     "privacy": "Privacy",
-    "contact": "Contact"
+    "rights": "All rights reserved.",
+    "tagline": "Write. Read. Belong."
   },
   "hero": {
     "ctaRead": "Start reading",
@@ -153,26 +205,18 @@
   },
   "nav": {
     "dashboard": "Dashboard",
+    "download": "Download",
     "explore": "Explore",
     "home": "Home",
     "kids": "Kids",
     "login": "Log in",
+    "poems": "Nazm / Poems",
     "profile": "Profile",
+    "series": "Cliffhangers",
     "settings": "Settings",
     "signout": "Sign out",
     "signup": "Sign up",
-    "write": "Write",
-    "series": "Cliffhangers",
-    "download": "Download"
-  },
-  "downloads": {
-    "title": "Download Books",
-    "subtitle": "Every finished serial, gathered into one complete book — read it online or download the PDF free.",
-    "readOnline": "Read Online",
-    "downloadPdf": "Download PDF",
-    "badge": "Complete Book",
-    "emptyTitle": "No completed books yet",
-    "emptyBody": "When a serial finishes all of its episodes, its complete book will appear here as a free PDF."
+    "write": "Write"
   },
   "pagination": {
     "next": "Next",
@@ -183,6 +227,65 @@
   "posts": {
     "by": "By",
     "words": "words"
+  },
+  "privacy": {
+    "intro": "NazmHub collects as little as possible to run the site — and never sells your data.",
+    "metaTitle": "Privacy Policy",
+    "sections": [
+      {
+        "body": "Account details you give us (email, username, birth year for age-appropriate access). Content you publish (stories, comments, profile). Technical basics stored in your browser (theme, language, login session) via our auth provider, Supabase.",
+        "heading": "What we collect"
+      },
+      {
+        "body": "To run your account, show your work, keep the community safe through moderation, and improve the site. We do not sell your personal information to anyone.",
+        "heading": "How we use it"
+      },
+      {
+        "body": "Readers under 16 get a read-only Kids' Corner with reviewed stories. We ask for a birth year at signup so younger accounts get age-appropriate access.",
+        "heading": "Children"
+      },
+      {
+        "body": "We use cookies and browser storage for login, language, and theme preferences. If advertising is enabled in the future, third-party vendors including Google may use cookies to serve ads; you can opt out via Google's Ad Settings.",
+        "heading": "Cookies"
+      },
+      {
+        "body": "Edit your profile anytime in Settings. To delete your account or ask about your data, reach us through the Contact page.",
+        "heading": "Your choices"
+      }
+    ],
+    "title": "Privacy Policy",
+    "updated": "Last updated: October 2026"
+  },
+  "series": {
+    "addEpisode": "Add Episode",
+    "backToSeries": "All episodes",
+    "completed": "Completed",
+    "content": "Story content",
+    "create": "Create Series",
+    "description": "Description",
+    "descriptionPh": "What is your series about? (2-3 lines)",
+    "emptyBody": "Be the first to start an episode-wise novel!",
+    "emptyTitle": "No Cliffhangers yet",
+    "englishSection": "English Cliffhangers",
+    "episode": "Episode",
+    "episodeTitle": "Episode title",
+    "episodes": "Episodes",
+    "genre": "Genre",
+    "language": "Language",
+    "loginToCreate": "Log in to start your own series.",
+    "newEpisodeTitle": "New Episode",
+    "newSeries": "Start Your Own Series",
+    "newSeriesTitle": "Start a New Series",
+    "nextEpisode": "Next episode",
+    "ongoing": "Ongoing",
+    "pendingApproval": "Waiting for admin approval",
+    "prevEpisode": "Previous episode",
+    "publish": "Publish Episode",
+    "seriesTitle": "Series title",
+    "seriesTitlePh": "e.g. The Secret of Class 10-B",
+    "subtitle": "Episode-wise novels with cliffhangers — a new twist in every episode.",
+    "title": "Cliffhangers",
+    "urduSection": "Urdu Cliffhangers"
   },
   "settings": {
     "bio": "Bio",
@@ -238,107 +341,5 @@
     "visibility": "Visibility",
     "visibilityPublic": "Public",
     "visibilityUnlisted": "Unlisted — only people with the link"
-  },
-  "about": {
-    "title": "About NazmHub",
-    "metaTitle": "About — Free Urdu & English Story Platform",
-    "intro": "NazmHub (نظم) is a home for writers and readers in Urdu and English. Publish your stories, articles, essays and poetry — or just come to read.",
-    "sections": [
-      {
-        "heading": "Two languages, one home",
-        "body": "Write and read in Urdu and English, with full right-to-left support for Urdu. Switch languages anytime — your words stay yours."
-      },
-      {
-        "heading": "What you can publish",
-        "body": "Stories, articles, essays, poetry, and everyday thoughts. From a two-line nazm to a long afsana, everything has a place here."
-      },
-      {
-        "heading": "Kids' Corner",
-        "body": "A special shelf of stories reviewed by our team before young readers can see them. Safe, simple, and full of wonder."
-      },
-      {
-        "heading": "A respectful community",
-        "body": "We protect original work and keep the space kind: clear rules, human-reviewed moderation, and a fair appeals process."
-      }
-    ]
-  },
-  "privacy": {
-    "title": "Privacy Policy",
-    "metaTitle": "Privacy Policy",
-    "updated": "Last updated: October 2026",
-    "intro": "NazmHub collects as little as possible to run the site — and never sells your data.",
-    "sections": [
-      {
-        "heading": "What we collect",
-        "body": "Account details you give us (email, username, birth year for age-appropriate access). Content you publish (stories, comments, profile). Technical basics stored in your browser (theme, language, login session) via our auth provider, Supabase."
-      },
-      {
-        "heading": "How we use it",
-        "body": "To run your account, show your work, keep the community safe through moderation, and improve the site. We do not sell your personal information to anyone."
-      },
-      {
-        "heading": "Children",
-        "body": "Readers under 16 get a read-only Kids' Corner with reviewed stories. We ask for a birth year at signup so younger accounts get age-appropriate access."
-      },
-      {
-        "heading": "Cookies",
-        "body": "We use cookies and browser storage for login, language, and theme preferences. If advertising is enabled in the future, third-party vendors including Google may use cookies to serve ads; you can opt out via Google's Ad Settings."
-      },
-      {
-        "heading": "Your choices",
-        "body": "Edit your profile anytime in Settings. To delete your account or ask about your data, reach us through the Contact page."
-      }
-    ]
-  },
-  "contact": {
-    "title": "Contact Us",
-    "metaTitle": "Contact",
-    "intro": "The fastest way to reach us depends on what you need:",
-    "items": [
-      {
-        "heading": "Report a story or comment",
-        "body": "Every story page has a Report button. Our moderators review every report."
-      },
-      {
-        "heading": "Appeal a moderation decision",
-        "body": "If your work was removed or limited, you can appeal from your dashboard. A human reviews every appeal."
-      },
-      {
-        "heading": "Account and privacy questions",
-        "body": "Manage your profile in Settings. For anything else, email us — our email address is coming soon."
-      }
-    ],
-    "note": "We read everything, but we're a small team — please allow a few days for a reply."
-  },
-  "series": {
-    "title": "Cliffhangers",
-    "urduSection": "Urdu Cliffhangers",
-    "englishSection": "English Cliffhangers",
-    "subtitle": "Episode-wise novels with cliffhangers — a new twist in every episode.",
-    "newSeries": "Start Your Own Series",
-    "newSeriesTitle": "Start a New Series",
-    "seriesTitle": "Series title",
-    "seriesTitlePh": "e.g. The Secret of Class 10-B",
-    "description": "Description",
-    "descriptionPh": "What is your series about? (2-3 lines)",
-    "genre": "Genre",
-    "language": "Language",
-    "create": "Create Series",
-    "episodes": "Episodes",
-    "episode": "Episode",
-    "ongoing": "Ongoing",
-    "completed": "Completed",
-    "addEpisode": "Add Episode",
-    "newEpisodeTitle": "New Episode",
-    "episodeTitle": "Episode title",
-    "content": "Story content",
-    "publish": "Publish Episode",
-    "prevEpisode": "Previous episode",
-    "nextEpisode": "Next episode",
-    "backToSeries": "All episodes",
-    "emptyTitle": "No Cliffhangers yet",
-    "emptyBody": "Be the first to start an episode-wise novel!",
-    "loginToCreate": "Log in to start your own series.",
-    "pendingApproval": "Waiting for admin approval"
   }
 }

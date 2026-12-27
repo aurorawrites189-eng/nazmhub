@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import Script from "next/script";
 import { Noto_Nastaliq_Urdu, Fraunces, Inter, Nunito } from "next/font/google";
@@ -16,6 +16,13 @@ import "../globals.css";
 // Cloudflare Pages/Workers only run the Edge Runtime — this makes every
 // page under [lang] edge-compatible (required by @cloudflare/next-on-pages).
 export const runtime = "edge";
+
+// Explicit mobile viewport (Dec 27, 2026 mobile-overflow fix): phones must
+// lay the page out at device width, never at a desktop-width canvas.
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+};
 
 export async function generateMetadata({
   params,
@@ -108,6 +115,11 @@ export async function generateMetadata({
       description:
         "Create your free NazmHub account and start writing and reading stories in Urdu and English.",
     },
+    "/poems": {
+      title: "Kids Poems & Urdu Nazm for Kids — Bachon ki Nazm",
+      description:
+        "Original kids poems in English with Urdu nazm for kids on every page — bedtime poem, rain poem, kindness poem and more, free on NazmHub.",
+    },
     "/feed": {
       title: "Feed — Latest Stories",
       description: "The latest stories and serial episodes published on NazmHub.",
@@ -124,6 +136,10 @@ export async function generateMetadata({
     kids: {
       title: "Kids Story",
       description: "Read this original kids' story in Urdu or English on NazmHub.",
+    },
+    poems: {
+      title: "Kids Poem & Urdu Nazm for Kids",
+      description: "Read this original kids poem in English with its Urdu nazm version on NazmHub.",
     },
     posts: {
       title: "Story",
@@ -272,10 +288,10 @@ export default async function LangLayout({
           />
         )}
       </head>
-      <body className="flex min-h-screen flex-col">
+      <body className="flex min-h-screen w-full min-w-0 flex-col">
         <LanguageProvider locale={lang} dict={dict}>
           <Header locale={lang} dict={dict} />
-          <main className="flex-1">{children}</main>
+          <main className="w-full min-w-0 flex-1">{children}</main>
           <Footer dict={dict} locale={lang} />
         </LanguageProvider>
       </body>

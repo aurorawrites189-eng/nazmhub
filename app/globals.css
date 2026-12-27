@@ -44,3 +44,33 @@ h1,h2,h3 { font-family: var(--font-display, Fraunces, Georgia, serif); }
     font-size: 1.125rem; /* 18px */
   }
 }
+
+/* Mobile overflow guard (Dec 27, 2026): screenshots showed the page
+   scrolling sideways on phones, hero card cut off at the screen edge.
+   Root cause was the non-wrapping header nav (fixed in Header.tsx with a
+   hamburger below xl); these rules stop any single wide element (long
+   Urdu/English word, image, grid/flex child) from widening the page. */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+body {
+  overflow-wrap: break-word;
+}
+img,
+video,
+svg {
+  max-width: 100%;
+}
+img,
+video {
+  height: auto;
+}
+.roshni-card {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+h1, h2, h3, p, li, a {
+  overflow-wrap: break-word;
+}

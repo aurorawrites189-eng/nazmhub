@@ -40,16 +40,16 @@ export default async function HomePage({ params: _params }: { params: Promise<{ 
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-4">
+    <div className="mx-auto w-full min-w-0 max-w-6xl px-4">
       {/* Hero */}
-      <section className="roshni-card mt-6 flex flex-col items-center gap-6 px-6 py-16 text-center sm:py-24">
-        <p className="text-5xl font-bold text-emerald-800 dark:text-emerald-400" lang="ur">
+      <section className="roshni-card mt-6 flex w-full min-w-0 flex-col items-center gap-6 px-4 py-10 text-center sm:px-6 sm:py-24">
+        <p className="max-w-full break-words text-4xl font-bold text-emerald-800 sm:text-5xl dark:text-emerald-400" lang="ur">
           {SITE.nameUrdu}
         </p>
-        <h1 className="max-w-2xl text-4xl font-extrabold tracking-tight sm:text-5xl">
+        <h1 className="w-full max-w-2xl break-words text-3xl font-extrabold tracking-tight sm:text-5xl">
           {lang === "ur" ? "مختصر اخلاقی کہانیاں اور اردو کہانی" : "Short Moral Stories & Urdu Kahani for Kids"}
         </h1>
-        <p className="max-w-xl text-lg text-neutral-600 dark:text-neutral-300">
+        <p className="w-full max-w-xl break-words text-base text-neutral-600 sm:text-lg dark:text-neutral-300">
           {dict.hero.subtitle}
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3">
@@ -136,6 +136,7 @@ export default async function HomePage({ params: _params }: { params: Promise<{ 
           {["Ages 3-5","Ages 6-8","Ages 9-12","Bedtime Stories","Moral Stories"].map((a)=>(
             <Link key={a} href="/kids" className="rounded-full bg-[#6D4C9F] px-5 py-2.5 font-kids font-extrabold text-white">{a}</Link>
           ))}
+          <Link href="/poems" className="rounded-full bg-[#E9A13B] px-5 py-2.5 font-kids font-extrabold text-[#22302E]">Nazm / Poems for Kids</Link>
         </div>
       </section>
       <section dir="rtl" lang="ur" className="mb-16 rounded-3xl bg-[#6D4C9F] p-8 text-center text-white">

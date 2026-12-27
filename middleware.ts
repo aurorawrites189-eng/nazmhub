@@ -142,6 +142,8 @@ export default async function middleware(request: NextRequest) {
     effectivePath === `/${lang}` ||
     effectivePath === `/${lang}/kids` ||
     effectivePath.startsWith(`/${lang}/kids/`) ||
+    effectivePath === `/${lang}/poems` ||
+    effectivePath.startsWith(`/${lang}/poems/`) ||
     effectivePath.startsWith(`/${lang}/auth/`) ||
     effectivePath.startsWith("/auth/") ||
     childApiAllowed;

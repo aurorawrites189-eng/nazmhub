@@ -238,6 +238,7 @@ async function main() {
     ["", "daily", "1"],
     ["/feed", "daily", "0.9"],
     ["/kids", "daily", "0.9"],
+    ["/poems", "daily", "0.9"],
     ["/kids/moral-stories", "weekly", "0.8"],
     ["/kids/bedtime", "weekly", "0.8"],
     ["/kids/kindness", "weekly", "0.8"],
@@ -253,6 +254,21 @@ async function main() {
     ["/contact", "monthly", "0.5"],
   ];
 
+  // Kids poems (Nazm / Poem): slugs come from the same data file the site
+  // renders (lib/poems.json), so a poem added by the daily routine enters
+  // the sitemap on the next deploy with no script change.
+  let poemEntries = [];
+  try {
+    const poems = JSON.parse(readFileSync(join(ROOT, "lib", "poems.json"), "utf8"));
+    poemEntries = poems
+      .filter((p) => p && typeof p.slug === "string" && p.slug)
+      .map((p) =>
+        urlEntry(BASE + "/poems/" + p.slug, p.published || genDate, "weekly", "0.8")
+      );
+  } catch {
+    poemEntries = [];
+  }
+
   const postEntries = posts.map((p) =>
     urlEntry(BASE + "/posts/" + p.slug, p.lastmod, "weekly", "0.7")
   );
@@ -265,7 +281,7 @@ async function main() {
 
   writeSitemap("sitemap-posts.xml", postEntries);
   writeSitemap("sitemap-series.xml", seriesEntries);
-  writeSitemap("sitemap.xml", [...staticEntries, ...postEntries, ...seriesEntries]);
+  writeSitemap("sitemap.xml", [...staticEntries, ...poemEntries, ...postEntries, ...seriesEntries]);
 
   const maxPost = posts.map((p) => p.lastmod).sort().pop();
   const maxSeries = series.map((s) => s.lastmod).sort().pop();
