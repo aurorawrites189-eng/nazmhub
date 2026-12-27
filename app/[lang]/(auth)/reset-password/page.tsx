@@ -84,7 +84,7 @@ export default function ResetPasswordPage() {
             {dict.auth.resetBody}
           </p>
           {done ? (
-            <p className="mt-6 rounded-lg bg-emerald-50 p-4 text-sm text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+            <p className="mt-6 rounded-lg bg-purple-50 p-4 text-sm text-purple-800 dark:bg-purple-950 dark:text-purple-300">
               {dict.auth.resetDone}
             </p>
           ) : (
@@ -106,12 +106,12 @@ export default function ResetPasswordPage() {
           <h1 className="text-2xl font-bold">{dict.auth.setNewPasswordTitle}</h1>
           {done ? (
             <div className="mt-6">
-              <p className="rounded-lg bg-emerald-50 p-4 text-sm text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+              <p className="rounded-lg bg-purple-50 p-4 text-sm text-purple-800 dark:bg-purple-950 dark:text-purple-300">
                 {dict.auth.passwordUpdated}
               </p>
               <Link
                 href={`/login`}
-                className="mt-4 inline-block text-sm text-emerald-700 hover:underline dark:text-emerald-400"
+                className="mt-4 inline-block text-sm text-purple-700 hover:underline dark:text-purple-400"
               >
                 {dict.auth.backToLogin}
               </Link>

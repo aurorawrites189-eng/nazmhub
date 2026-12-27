@@ -98,14 +98,14 @@ export function ProfileEditor({
       <div className="flex items-center gap-4">
         {avatarUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={avatarUrl} alt="" className="h-20 w-20 rounded-full object-cover" />
+          <img src={avatarUrl} alt="" title="" className="h-20 w-20 rounded-full object-cover" />
         ) : (
-          <span className="flex h-20 w-20 items-center justify-center rounded-full bg-emerald-700 text-2xl font-bold text-white">
+          <span className="flex h-20 w-20 items-center justify-center rounded-full bg-purple-700 text-2xl font-bold text-white">
             {(displayName || profile.username).charAt(0).toUpperCase()}
           </span>
         )}
         <div>
-          <label className="cursor-pointer text-sm font-medium text-emerald-700 hover:underline dark:text-emerald-400">
+          <label className="cursor-pointer text-sm font-medium text-purple-700 hover:underline dark:text-purple-400">
             <input
               type="file"
               accept="image/*"
@@ -151,7 +151,7 @@ export function ProfileEditor({
 
       {message && (
         <p
-          className={`text-sm ${message.ok ? "text-emerald-700 dark:text-emerald-400" : "text-red-600 dark:text-red-400"}`}
+          className={`text-sm ${message.ok ? "text-purple-700 dark:text-purple-400" : "text-red-600 dark:text-red-400"}`}
         >
           {message.text === "error" ? labels.genericError : message.text}
         </p>

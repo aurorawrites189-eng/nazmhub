@@ -28,9 +28,9 @@ export function KidsStoryCard({
   // Rotate through cheerful pastel themes so the shelf feels playful.
   const themes = [
     "bg-amber-100 dark:bg-amber-900/30 border-amber-200 dark:border-amber-800/50",
-    "bg-sky-100 dark:bg-sky-900/30 border-sky-200 dark:border-sky-800/50",
+    "bg-fuchsia-100 dark:bg-fuchsia-900/30 border-fuchsia-200 dark:border-fuchsia-800/50",
     "bg-rose-100 dark:bg-rose-900/30 border-rose-200 dark:border-rose-800/50",
-    "bg-emerald-100 dark:bg-emerald-900/30 border-emerald-200 dark:border-emerald-800/50",
+    "bg-purple-100 dark:bg-purple-900/30 border-purple-200 dark:border-purple-800/50",
     "bg-violet-100 dark:bg-violet-900/30 border-violet-200 dark:border-violet-800/50",
     "bg-orange-100 dark:bg-orange-900/30 border-orange-200 dark:border-orange-800/50",
   ];
@@ -54,7 +54,7 @@ export function KidsStoryCard({
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={publicStorageUrl("post-images", story.cover.storage_path)}
-            alt={story.cover.alt_text ?? story.title}
+            alt={story.cover.alt_text ?? story.title} title={story.cover.alt_text ?? story.title}
             className="h-full w-full object-cover"
             loading="lazy"
           />

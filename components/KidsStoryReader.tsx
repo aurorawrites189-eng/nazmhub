@@ -174,7 +174,7 @@ export function KidsStoryReader({
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={publicStorageUrl("post-images", story.cover.storage_path)}
-            alt={story.cover.alt_text ?? story.title}
+            alt={story.cover.alt_text ?? story.title} title={story.cover.alt_text ?? story.title}
             className="mb-8 aspect-[16/9] w-full rounded-3xl object-cover"
             loading="eager"
           />
@@ -190,7 +190,7 @@ export function KidsStoryReader({
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={turn.img}
-                  alt={`${turn.speaker} — ${story.title}`}
+                  alt={`${turn.speaker} title={`${turn.speaker} — ${story.title}`}
                   className="aspect-[4/3] w-full object-cover"
                   loading={i === 0 ? "eager" : "lazy"}
                 />

@@ -20,11 +20,11 @@ export default async function AdminDashboardPage({ params: _params }: { params: 
     <div>
       <h1 className="text-2xl font-extrabold">{t.title}</h1>
       <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3">
-        <StatCard label={t.users} value={stats.users} href={`/${lang}/admin/users`} accent="sky" />
+        <StatCard label={t.users} value={stats.users} href={`/${lang}/admin/users`} accent="fuchsia" />
         <StatCard label={t.stories} value={stats.stories} accent="neutral" />
         <StatCard label={t.pendingReview} value={stats.pendingReview} href={`/${lang}/admin/moderation?tab=posts`} accent="amber" />
         <StatCard label={t.openReports} value={stats.openReports} href={`/${lang}/admin/moderation?tab=reports`} accent="red" />
-        <StatCard label={t.kidsQueue} value={stats.kidsQueue} href={`/${lang}/admin/kids`} accent="emerald" />
+        <StatCard label={t.kidsQueue} value={stats.kidsQueue} href={`/${lang}/admin/kids`} accent="plum" />
         <StatCard label={t.openAppeals} value={stats.openAppeals} href={`/${lang}/admin/appeals`} accent="violet" />
       </div>
     </div>

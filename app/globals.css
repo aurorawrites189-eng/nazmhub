@@ -16,11 +16,11 @@ html {
 }
 
 body {
-  @apply bg-[#FFF8EC] text-[#22302E] dark:bg-[#0E1B19] dark:text-[#F3EBD8];
+  @apply bg-[#FFF8EC] text-[#33233F] dark:bg-[#1D1428] dark:text-[#F3EBD8];
   font-family: var(--font-body, Inter, system-ui, sans-serif);
 }
 h1,h2,h3 { font-family: var(--font-display, Fraunces, Georgia, serif); }
-.roshni-card { @apply rounded-3xl border border-[#E8DCC3] bg-white/80 shadow-sm dark:border-[#23403B] dark:bg-[#142622]; }
+.roshni-card { @apply rounded-3xl border border-[#E8DCC3] bg-white/80 shadow-sm dark:border-[#45305E] dark:bg-[#2A1E3A]; }
 
 /* Urdu (Nastaliq) text needs generous line height to avoid clipped glyphs. */
 [dir="rtl"] body {

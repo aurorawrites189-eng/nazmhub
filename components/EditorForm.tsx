@@ -282,7 +282,7 @@ export function EditorForm({
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={publicStorageUrl("post-images", cover.storage_path)}
-              alt={cover.alt_text || title}
+              alt={cover.alt_text || title} title={cover.alt_text || title}
               className="mb-6 aspect-[16/9] w-full rounded-xl object-cover"
             />
           )}
@@ -391,7 +391,7 @@ export function EditorForm({
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={publicStorageUrl("post-images", cover.storage_path)}
-                  alt={cover.alt_text || title}
+                  alt={cover.alt_text || title} title={cover.alt_text || title}
                   className="aspect-[16/9] w-full rounded-xl object-cover"
                 />
                 <Input
@@ -431,7 +431,7 @@ export function EditorForm({
               type="checkbox"
               checked={submitAsKids}
               onChange={(e) => setSubmitAsKids(e.target.checked)}
-              className="mt-1 h-4 w-4 accent-emerald-700"
+              className="mt-1 h-4 w-4 accent-purple-700"
             />
             <span className="text-sm">
               <span className="font-medium">{w.submitAsKids}</span>

@@ -58,16 +58,18 @@ export default async function SeriesPage({ params: _params }: { params: Promise<
 
   // Split the shelf into separate Urdu and English sections (aurora, Oct 20).
   const isEnglish = (s: SeriesRow) => (s.language ?? "").toLowerCase().startsWith("en");
+  // Language separation: only the current site language's shelf shows.
   const groups: { key: string; heading: string; items: SeriesRow[] }[] = [
-    { key: "ur", heading: t.urduSection, items: seriesList.filter((s) => !isEnglish(s)) },
-    { key: "en", heading: t.englishSection, items: seriesList.filter(isEnglish) },
+    lang === "ur"
+      ? { key: "ur", heading: t.urduSection, items: seriesList.filter((s) => !isEnglish(s)) }
+      : { key: "en", heading: t.englishSection, items: seriesList.filter(isEnglish) },
   ];
 
   return (
-    <div className="bg-gradient-to-b from-indigo-50 via-white to-amber-50 dark:from-neutral-950 dark:via-neutral-950 dark:to-neutral-900">
+    <div className="bg-gradient-to-b from-purple-50 via-white to-amber-50 dark:from-neutral-950 dark:via-neutral-950 dark:to-neutral-900">
       <div className="mx-auto max-w-6xl px-4 py-10">
         <div className="mb-8 text-center">
-          <h1 className="text-4xl font-extrabold text-indigo-800 sm:text-5xl dark:text-indigo-300">
+          <h1 className="text-4xl font-extrabold text-purple-800 sm:text-5xl dark:text-purple-300">
             {t.title}
           </h1>
           <p className="mt-3 text-lg text-neutral-600 dark:text-neutral-300">{t.subtitle}</p>
@@ -78,7 +80,7 @@ export default async function SeriesPage({ params: _params }: { params: Promise<
               </Link>
             ) : (
               <p className="text-sm text-neutral-500">
-                <Link href={`/login`} className="font-medium text-indigo-700 underline dark:text-indigo-400">
+                <Link href={`/login`} className="font-medium text-purple-700 underline dark:text-purple-400">
                   {t.loginToCreate}
                 </Link>
               </p>
@@ -99,7 +101,7 @@ export default async function SeriesPage({ params: _params }: { params: Promise<
             .filter((g) => g.items.length > 0)
             .map((g) => (
               <section key={g.key} className="mb-12">
-                <h2 className="mb-5 text-2xl font-bold text-indigo-800 dark:text-indigo-300">{g.heading}</h2>
+                <h2 className="mb-5 text-2xl font-bold text-purple-800 dark:text-purple-300">{g.heading}</h2>
                 <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                   {g.items.map((s) => (
               <Link
@@ -111,27 +113,27 @@ export default async function SeriesPage({ params: _params }: { params: Promise<
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={s.cover_url}
-                    alt={s.title}
+                    alt={s.title} title={s.title}
                     className="aspect-[16/9] w-full object-cover"
                     loading="lazy"
                   />
                 )}
                 <div className="p-6">
                 <div className="flex items-start justify-between gap-2">
-                  <span className="rounded-full bg-indigo-100 px-3 py-1 text-xs font-medium text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-300">
+                  <span className="rounded-full bg-purple-100 px-3 py-1 text-xs font-medium text-purple-800 dark:bg-purple-900/40 dark:text-purple-300">
                     {s.genre ?? "—"}
                   </span>
                   <span
                     className={`rounded-full px-3 py-1 text-xs font-medium ${
                       s.status === "completed"
                         ? "bg-neutral-100 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300"
-                        : "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300"
+                        : "bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-300"
                     }`}
                   >
                     {s.status === "completed" ? t.completed : t.ongoing}
                   </span>
                 </div>
-                <h2 className="mt-3 text-xl font-bold leading-snug group-hover:text-indigo-700 dark:group-hover:text-indigo-300">
+                <h2 className="mt-3 text-xl font-bold leading-snug group-hover:text-purple-700 dark:group-hover:text-purple-300">
                   {s.title}
                 </h2>
                 {s.description && (

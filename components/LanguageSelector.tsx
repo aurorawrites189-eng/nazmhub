@@ -25,7 +25,7 @@ export function LanguageSelector() {
           aria-pressed={locale === l}
           className={`rounded-md px-2.5 py-1 text-sm transition ${
             locale === l
-              ? "bg-emerald-700 text-white dark:bg-emerald-600"
+              ? "bg-purple-700 text-white dark:bg-purple-600"
               : "text-neutral-600 hover:bg-neutral-100 dark:text-neutral-300 dark:hover:bg-neutral-800"
           }`}
         >

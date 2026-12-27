@@ -133,7 +133,7 @@ export default async function SeriesDetailPage({
     <div className="mx-auto max-w-3xl px-4 py-10">
       <Link
         href={`/series`}
-        className="text-sm font-medium text-indigo-700 underline dark:text-indigo-400"
+        className="text-sm font-medium text-purple-700 underline dark:text-purple-400"
       >
         ← {t.title}
       </Link>
@@ -141,7 +141,7 @@ export default async function SeriesDetailPage({
       <header className="mt-4">
         <div className="flex flex-wrap items-center gap-2">
           {series.genre && (
-            <span className="rounded-full bg-indigo-100 px-3 py-1 text-xs font-medium text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-300">
+            <span className="rounded-full bg-purple-100 px-3 py-1 text-xs font-medium text-purple-800 dark:bg-purple-900/40 dark:text-purple-300">
               {series.genre}
             </span>
           )}
@@ -149,7 +149,7 @@ export default async function SeriesDetailPage({
             className={`rounded-full px-3 py-1 text-xs font-medium ${
               series.status === "completed"
                 ? "bg-neutral-100 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300"
-                : "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300"
+                : "bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-300"
             }`}
           >
             {series.status === "completed" ? t.completed : t.ongoing}
@@ -160,7 +160,7 @@ export default async function SeriesDetailPage({
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={series.cover_url}
-            alt={series.title}
+            alt={series.title} title={series.title}
             className="mt-5 aspect-[16/9] w-full rounded-3xl object-cover shadow-md"
             loading="lazy"
           />
@@ -208,12 +208,12 @@ export default async function SeriesDetailPage({
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={publicStorageUrl("post-images", ep.cover)}
-                    alt={ep.title}
+                    alt={ep.title} title={ep.title}
                     className="h-14 w-20 shrink-0 rounded-xl object-cover"
                     loading="lazy"
                   />
                 ) : (
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-indigo-100 font-bold text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-300">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-purple-100 font-bold text-purple-800 dark:bg-purple-900/40 dark:text-purple-300">
                     {ep.episode_number ?? "•"}
                   </span>
                 )}

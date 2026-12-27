@@ -116,7 +116,7 @@ export function ModerationTable({ lang, dict, kind, items }: ModerationTableProp
                   <p className="font-semibold">
                     {t.story}:{" "}
                     {item.post ? (
-                      <Link href={`/posts/${item.post.id}`} className="text-emerald-700 hover:underline dark:text-emerald-400">
+                      <Link href={`/posts/${item.post.id}`} className="text-purple-700 hover:underline dark:text-purple-400">
                         {item.post.title}
                       </Link>
                     ) : (
@@ -130,7 +130,7 @@ export function ModerationTable({ lang, dict, kind, items }: ModerationTableProp
                 </>
               ) : (
                 <>
-                  <Link href={`/posts/${item.id}`} className="font-semibold text-emerald-700 hover:underline dark:text-emerald-400">
+                  <Link href={`/posts/${item.id}`} className="font-semibold text-purple-700 hover:underline dark:text-purple-400">
                     {item.title}
                   </Link>
                   <p className="text-sm text-neutral-500">

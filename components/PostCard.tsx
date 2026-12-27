@@ -58,7 +58,7 @@ export function PostCard({
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={publicStorageUrl("post-images", post.cover.storage_path)}
-            alt={post.cover.alt_text ?? post.title}
+            alt={post.cover.alt_text ?? post.title} title={post.cover.alt_text ?? post.title}
             className="h-full w-full object-cover"
             loading="lazy"
           />
@@ -68,13 +68,13 @@ export function PostCard({
         {post.categoryName && post.category && (
           <Link
             href={`/feed?category=${post.category}`}
-            className="w-fit rounded-full bg-emerald-100 px-3 py-1 text-xs font-medium text-emerald-800 transition hover:bg-emerald-200 dark:bg-emerald-900/40 dark:text-emerald-300 dark:hover:bg-emerald-900/60"
+            className="w-fit rounded-full bg-purple-100 px-3 py-1 text-xs font-medium text-purple-800 transition hover:bg-purple-200 dark:bg-purple-900/40 dark:text-purple-300 dark:hover:bg-purple-900/60"
           >
             {post.categoryName}
           </Link>
         )}
         <Link href={href}>
-          <h2 className="text-lg font-bold leading-snug hover:text-emerald-700 dark:hover:text-emerald-400">
+          <h2 className="text-lg font-bold leading-snug hover:text-purple-700 dark:hover:text-purple-400">
             {post.title}
           </h2>
         </Link>
@@ -90,12 +90,12 @@ export function PostCard({
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={post.author.avatar_url}
-                  alt={authorName ?? ""}
+                  alt={authorName ?? ""} title={authorName ?? ""}
                   className="h-5 w-5 rounded-full object-cover"
                   loading="lazy"
                 />
               ) : (
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-700 text-[10px] font-bold text-white">
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-purple-700 text-[10px] font-bold text-white">
                   {(authorName ?? "?").charAt(0).toUpperCase()}
                 </span>
               )}
@@ -113,7 +113,7 @@ export function PostCard({
         </div>
         <Link
           href={href}
-          className="mt-1 text-sm font-medium text-emerald-700 hover:underline dark:text-emerald-400"
+          className="mt-1 text-sm font-medium text-purple-700 hover:underline dark:text-purple-400"
         >
           {labels.readMore} →
         </Link>

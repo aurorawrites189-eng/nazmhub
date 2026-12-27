@@ -23,6 +23,7 @@ export default async function HomePage({ params: _params }: { params: Promise<{ 
       .select("id, slug, title, language")
       .eq("status", "published")
       .eq("visibility", "public")
+      .eq("language", lang)
       .order("published_at", { ascending: false })
       .limit(12);
     latest = (data ?? []) as { id: string; slug: string | null; title: string; language: string }[];
@@ -43,7 +44,7 @@ export default async function HomePage({ params: _params }: { params: Promise<{ 
     <div className="mx-auto w-full min-w-0 max-w-6xl px-4">
       {/* Hero */}
       <section className="roshni-card mt-6 flex w-full min-w-0 flex-col items-center gap-6 px-4 py-10 text-center sm:px-6 sm:py-24">
-        <p className="max-w-full break-words text-4xl font-bold text-emerald-800 sm:text-5xl dark:text-emerald-400" lang="ur">
+        <p className="max-w-full break-words text-4xl font-bold text-purple-800 sm:text-5xl dark:text-purple-400" lang="ur">
           {SITE.nameUrdu}
         </p>
         <h1 className="w-full max-w-2xl break-words text-3xl font-extrabold tracking-tight sm:text-5xl">
@@ -85,7 +86,7 @@ export default async function HomePage({ params: _params }: { params: Promise<{ 
                 key={post.id}
                 href={`/posts/${post.slug ?? post.id}`}
                 lang={post.language === "ur" ? "ur" : "en"}
-                className="roshni-card p-5 transition hover:-translate-y-0.5 hover:border-[#0B5F57] first:sm:col-span-2 first:bg-[#0B5F57] first:text-[#FFF8EC] lg:first:col-span-3"
+                className="roshni-card p-5 transition hover:-translate-y-0.5 hover:border-[#6D4C9F] first:sm:col-span-2 first:bg-[#6D4C9F] first:text-[#FFF8EC] lg:first:col-span-3"
               >
                 {(post as any).cover && /* eslint-disable-next-line @next/next/no-img-element */ <img src={(post as any).cover} alt={(post as any).alt ?? post.title} title={(post as any).alt ?? post.title} loading="lazy" className="mb-3 h-44 w-full rounded-2xl object-cover" />}
                 <h3 className="font-semibold">{post.title}</h3>
@@ -109,8 +110,8 @@ export default async function HomePage({ params: _params }: { params: Promise<{ 
           ))}
         </div>
         <div className="mt-8 grid gap-6 md:grid-cols-2">
-          <div className="roshni-card p-6"><h3 className="text-xl font-black">Latest in English</h3><ul className="mt-3 space-y-2">{latest.filter(x=>x.language!=="ur").slice(0,5).map(x=><li key={x.id}><Link className="hover:underline" href={`/posts/${x.slug??x.id}`}>{x.title}</Link></li>)}</ul></div>
-          <div dir="rtl" lang="ur" className="roshni-card p-6"><h3 className="text-xl font-black">تازہ اردو کہانیاں</h3><ul className="mt-3 space-y-2">{latest.filter(x=>x.language==="ur").slice(0,5).map(x=><li key={x.id}><Link className="hover:underline" href={`/posts/${x.slug??x.id}`}>{x.title}</Link></li>)}</ul></div>
+          <div dir={lang === "ur" ? "rtl" : "ltr"} lang={lang} className="roshni-card min-w-0 p-6"><h3 className="text-xl font-black">{lang === "ur" ? "تازہ اردو کہانیاں" : "Latest Stories in English"}</h3><ul className="mt-3 space-y-2">{latest.slice(0,5).map(x=><li key={x.id} className="break-words"><Link className="hover:underline" href={`/posts/${x.slug??x.id}`}>{x.title}</Link></li>)}</ul></div>
+          <div className="roshni-card min-w-0 p-6"><h3 className="text-xl font-black">{lang === "ur" ? "بچوں کی نظم" : "Nazm / Poems for Kids"}</h3><p className="mt-2 break-words opacity-80">{lang === "ur" ? "اردو اور انگریزی نظمیں بچوں کے لیے، ہر نظم دونوں زبانوں میں۔" : "Original kids poems with Urdu nazm on every page."}</p><Link href="/poems" className="mt-3 inline-block rounded-full bg-[#E9A13B] px-5 py-2.5 font-kids font-extrabold text-[#33233F]">{lang === "ur" ? "نظمیں پڑھیں" : "Read poems"}</Link></div>
         </div>
       </section>
       <section className="grid gap-4 pb-16 md:grid-cols-3">
@@ -119,15 +120,15 @@ export default async function HomePage({ params: _params }: { params: Promise<{ 
           <h2 className="mt-2 font-kids text-3xl font-black">Rang-Birangi Kahaniyan</h2>
           <p className="mt-2 text-white/90">Moral & bedtime stories by age — safe, reviewed, free.</p>
         </Link>
-        <Link href="/series" className="rounded-3xl bg-gradient-to-br from-[#101820] to-[#0B5F57] p-7 text-white">
+        <Link href="/series" className="rounded-3xl bg-gradient-to-br from-[#33233F] to-[#6D4C9F] p-7 text-white">
           <p className="text-sm font-black uppercase tracking-widest text-[#E9A13B]">Teenagers · Cliffhangers</p>
           <h2 className="mt-2 text-3xl font-black">The Echo That Came First</h2>
-          <p className="mt-2 text-white/85">Daily episodes. Har episode ke akhir mein aik naya raaz.</p>
+          <p className="mt-2 text-white/85">{lang === "ur" ? "روزانہ کی قسطیں — ہر قسط کے آخر میں ایک نیا راز۔" : "Daily episodes — a new secret at the end of every episode."}</p>
         </Link>
         <Link href="/feed" className="roshni-card p-7">
-          <p className="text-sm font-black uppercase tracking-widest text-[#0B5F57]">Baray · Urdu & English</p>
-          <h2 className="mt-2 text-3xl font-black">Sukoon Se Parhein</h2>
-          <p className="mt-2 opacity-80">Short moral stories, Urdu kahani aur serials — saaf, bara font, dark mode.</p>
+          <p className="text-sm font-black uppercase tracking-widest text-[#6D4C9F]">{lang === "ur" ? "بڑوں کے لیے" : "For Grown-ups"}</p>
+          <h2 className="mt-2 text-3xl font-black">{lang === "ur" ? "سکون سے پڑھیں" : "Read in Peace"}</h2>
+          <p className="mt-2 opacity-80">{lang === "ur" ? "مختصر اخلاقی کہانیاں اور سلسلے — صاف، بڑا فونٹ، ڈارک موڈ۔" : "Short moral stories and serials — clean, large font, dark mode."}</p>
         </Link>
       </section>
       <section className="pb-16">
@@ -136,14 +137,22 @@ export default async function HomePage({ params: _params }: { params: Promise<{ 
           {["Ages 3-5","Ages 6-8","Ages 9-12","Bedtime Stories","Moral Stories"].map((a)=>(
             <Link key={a} href="/kids" className="rounded-full bg-[#6D4C9F] px-5 py-2.5 font-kids font-extrabold text-white">{a}</Link>
           ))}
-          <Link href="/poems" className="rounded-full bg-[#E9A13B] px-5 py-2.5 font-kids font-extrabold text-[#22302E]">Nazm / Poems for Kids</Link>
+          <Link href="/poems" className="rounded-full bg-[#E9A13B] px-5 py-2.5 font-kids font-extrabold text-[#33233F]">Nazm / Poems for Kids</Link>
         </div>
       </section>
-      <section dir="rtl" lang="ur" className="mb-16 rounded-3xl bg-[#6D4C9F] p-8 text-center text-white">
-        <h2 className="text-3xl font-bold">اردو کہانیاں</h2>
-        <p className="mx-auto mt-2 max-w-xl">بچوں کے لیے اخلاقی کہانیاں، سونے سے پہلے کی کہانیاں اور روزانہ کی قسطیں — بالکل مفت۔</p>
-        <Link href="/feed" className="mt-5 inline-block rounded-full bg-[#E9A13B] px-6 py-3 font-bold text-[#22302E]">کہانیاں پڑھیں</Link>
-      </section>
+      {lang === "ur" ? (
+        <section dir="rtl" lang="ur" className="mb-16 rounded-3xl bg-[#6D4C9F] p-8 text-center text-white">
+          <h2 className="text-3xl font-bold">اردو کہانیاں</h2>
+          <p className="mx-auto mt-2 max-w-xl">بچوں کے لیے اخلاقی کہانیاں، سونے سے پہلے کی کہانیاں اور روزانہ کی قسطیں — بالکل مفت۔</p>
+          <Link href="/feed" className="mt-5 inline-block rounded-full bg-[#E9A13B] px-6 py-3 font-bold text-[#33233F]">کہانیاں پڑھیں</Link>
+        </section>
+      ) : (
+        <section className="mb-16 rounded-3xl bg-[#6D4C9F] p-8 text-center text-white">
+          <h2 className="text-3xl font-bold">Short Moral Stories for Kids</h2>
+          <p className="mx-auto mt-2 max-w-xl">Free moral stories, bedtime stories and daily serial episodes in English — new stories every day.</p>
+          <Link href="/feed" className="mt-5 inline-block rounded-full bg-[#E9A13B] px-6 py-3 font-bold text-[#33233F]">Read stories</Link>
+        </section>
+      )}
       {/* Value props */}
       <section className="grid gap-4 pb-20 sm:grid-cols-3">
         {[

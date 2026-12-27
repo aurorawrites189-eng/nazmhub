@@ -9,7 +9,7 @@ const config: Config = {
   darkMode: "class",
   theme: {
     extend: {
-      colors:{paper:"#FFF8EC",teal:{DEFAULT:"#0B5F57"},marigold:"#E9A13B",plum:"#6D4C9F"},
+      colors:{paper:"#FFF8EC",marigold:"#E9A13B",plum:{DEFAULT:"#6D4C9F",deep:"#4B2E6B",ink:"#33233F"}},
       fontFamily: {
         display:["var(--font-display)","Fraunces","Georgia","serif"],
         body:["var(--font-body)","Inter","system-ui","sans-serif"],

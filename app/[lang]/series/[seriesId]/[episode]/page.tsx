@@ -170,13 +170,13 @@ export default async function EpisodePage({
       >
         <Link
           href={`/series/${params.seriesId}`}
-          className="text-sm font-medium text-indigo-700 underline dark:text-indigo-400"
+          className="text-sm font-medium text-purple-700 underline dark:text-purple-400"
         >
           ← {(s as { title: string }).title} · {t.backToSeries}
         </Link>
 
         <header className="mt-4">
-          <p className="text-sm font-semibold uppercase tracking-wide text-indigo-600 dark:text-indigo-400">
+          <p className="text-sm font-semibold uppercase tracking-wide text-purple-600 dark:text-purple-400">
             {t.episode} {epNum}
           </p>
           <h1 className="mt-1 text-3xl font-extrabold leading-tight md:text-4xl">{episode.title}</h1>
@@ -186,7 +186,7 @@ export default async function EpisodePage({
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={publicStorageUrl("post-images", cover)}
-            alt={episode.title}
+            alt={episode.title} title={episode.title}
             className="mt-6 aspect-[16/9] w-full rounded-3xl object-cover shadow-md"
             loading="eager"
           />
@@ -215,7 +215,7 @@ export default async function EpisodePage({
             {nextNum !== null ? (
               <Link
                 href={`/series/${params.seriesId}/${nextNum}`}
-                className="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-indigo-700"
+                className="rounded-xl bg-purple-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-purple-700"
               >
                 {t.nextEpisode} {nextNum} →
               </Link>
@@ -236,7 +236,7 @@ export default async function EpisodePage({
                   <Link
                     href={`/posts/${r.slug ?? r.id}`}
                     lang={r.language}
-                    className="font-medium text-emerald-700 hover:underline dark:text-emerald-400"
+                    className="font-medium text-purple-700 hover:underline dark:text-purple-400"
                   >
                     {r.title}
                   </Link>

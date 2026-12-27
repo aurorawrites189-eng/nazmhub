@@ -52,7 +52,7 @@ export function AppealsTable({ lang, dict, appeals }: { lang: Locale; dict: Dict
                 <span className="font-semibold">@{a.user?.username}</span>
                 <span className="text-neutral-500"> · {t.violation}: {a.violation?.type} ({a.violation?.status})</span>
                 {a.violation?.post_id && (
-                  <Link href={`/posts/${a.violation.post_id}`} className="ms-2 text-emerald-700 hover:underline dark:text-emerald-400">
+                  <Link href={`/posts/${a.violation.post_id}`} className="ms-2 text-purple-700 hover:underline dark:text-purple-400">
                     {dict.admin.moderation.story}
                   </Link>
                 )}

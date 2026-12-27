@@ -93,7 +93,7 @@ export function NotificationsList({
             className={`flex items-start justify-between gap-3 rounded-xl border px-4 py-3 text-sm ${
               n.is_read
                 ? "border-neutral-200 dark:border-neutral-800"
-                : "border-emerald-300 bg-emerald-50 dark:border-emerald-800 dark:bg-emerald-900/20"
+                : "border-purple-300 bg-purple-50 dark:border-purple-800 dark:bg-purple-900/20"
             }`}
           >
             <div>
@@ -108,7 +108,7 @@ export function NotificationsList({
               <button
                 type="button"
                 onClick={() => void markRead([n.id])}
-                className="shrink-0 text-xs font-medium text-emerald-700 hover:underline dark:text-emerald-400"
+                className="shrink-0 text-xs font-medium text-purple-700 hover:underline dark:text-purple-400"
               >
                 ✓
               </button>

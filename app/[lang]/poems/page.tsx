@@ -46,7 +46,7 @@ export default async function PoemsPage({
         <p className="font-kids text-sm font-black uppercase tracking-widest text-[#6D4C9F]">
           {lang === "ur" ? "بچوں کے لیے نظمیں" : "Nazm / Poem for Kids"}
         </p>
-        <h1 className="mt-2 break-words text-3xl font-extrabold text-[#0B5F57] sm:text-5xl dark:text-emerald-300">
+        <h1 className="mt-2 break-words text-3xl font-extrabold text-[#6D4C9F] sm:text-5xl dark:text-purple-300">
           {lang === "ur"
             ? "بچوں کی نظم — اردو اور انگریزی میں"
             : "Kids Poems & Urdu Nazm for Kids"}
@@ -73,7 +73,7 @@ export default async function PoemsPage({
               loading="lazy"
               className="mb-3 h-44 w-full max-w-full rounded-2xl object-cover"
             />
-            <h2 className="break-words font-kids text-xl font-black text-[#22302E] dark:text-[#F3EBD8]">
+            <h2 className="break-words font-kids text-xl font-black text-[#33233F] dark:text-[#F3EBD8]">
               {poem.en.title}
             </h2>
             <p dir="rtl" lang="ur" className="story-urdu mt-1 break-words text-lg font-bold text-[#6D4C9F] dark:text-purple-300">
@@ -82,7 +82,7 @@ export default async function PoemsPage({
             <p className="mt-2 break-words text-sm text-neutral-600 dark:text-neutral-300">
               {poem.en.description}
             </p>
-            <p className="mt-3 text-sm font-bold text-[#0B5F57] dark:text-emerald-300">
+            <p className="mt-3 text-sm font-bold text-[#6D4C9F] dark:text-purple-300">
               {lang === "ur" ? "نظم پڑھیں ←" : "Read the poem →"}
             </p>
           </Link>
@@ -102,7 +102,7 @@ export default async function PoemsPage({
           <Link href="/kids" className="rounded-full bg-[#6D4C9F] px-6 py-3 font-kids font-extrabold text-white">
             {lang === "ur" ? "بچوں کا گوشہ" : "Kids Corner"}
           </Link>
-          <Link href="/series" className="rounded-full bg-[#0B5F57] px-6 py-3 font-kids font-extrabold text-white">
+          <Link href="/series" className="rounded-full bg-[#6D4C9F] px-6 py-3 font-kids font-extrabold text-white">
             Cliffhangers
           </Link>
         </div>

@@ -186,9 +186,9 @@ export default async function DashboardPage({ params: _params }: { params: Promi
       <span key={id} className="flex items-center gap-2 rounded-full bg-neutral-100 px-3 py-1.5 text-sm dark:bg-neutral-800">
         {p.avatar_url ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={p.avatar_url} alt="" className="h-6 w-6 rounded-full object-cover" />
+          <img src={p.avatar_url} alt="" title="" className="h-6 w-6 rounded-full object-cover" />
         ) : (
-          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-700 text-xs font-bold text-white">
+          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-purple-700 text-xs font-bold text-white">
             {name.charAt(0).toUpperCase()}
           </span>
         )}
@@ -394,7 +394,7 @@ export default async function DashboardPage({ params: _params }: { params: Promi
 
           <Section title={d.violations}>
             {!violations || violations.length === 0 ? (
-              <p className="text-sm text-emerald-700 dark:text-emerald-400">{d.noViolations}</p>
+              <p className="text-sm text-purple-700 dark:text-purple-400">{d.noViolations}</p>
             ) : (
               <ul className="flex flex-col gap-2">
                 {violations.map((v) => (

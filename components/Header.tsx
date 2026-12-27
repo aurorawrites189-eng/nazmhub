@@ -89,7 +89,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           in a hamburger panel; the desktop row is unchanged at xl+. */}
       <nav className="mx-auto flex w-full min-w-0 max-w-6xl items-center gap-3 px-4 py-3">
         <Link href="/" className="flex min-w-0 shrink items-baseline gap-2 font-bold">
-          <span className="truncate text-xl text-emerald-800 dark:text-emerald-400">{SITE.name}</span>
+          <span className="truncate text-xl text-purple-800 dark:text-purple-400">{SITE.name}</span>
           <span className="shrink-0 text-lg text-neutral-500">{SITE.nameUrdu}</span>
         </Link>
 

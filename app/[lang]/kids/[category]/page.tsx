@@ -154,6 +154,7 @@ export default async function KidsCategoryPage({
     .eq("status", "published")
     .eq("is_kids_approved", true)
     .eq("category", category.slug)
+    .eq("language", lang)
     .order("published_at", { ascending: false })
     .limit(60);
   const stories = await toKidsStories((posts ?? []) as RawPost[], catName);
@@ -175,7 +176,7 @@ export default async function KidsCategoryPage({
           <p className="mx-auto mt-4 max-w-3xl text-left text-base leading-relaxed text-neutral-700 dark:text-neutral-300">
             {introFor(category.slug, name, lang)}
           </p>
-          <p className="mx-auto mt-3 w-fit rounded-full bg-emerald-100 px-4 py-1.5 text-sm font-medium text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">
+          <p className="mx-auto mt-3 w-fit rounded-full bg-purple-100 px-4 py-1.5 text-sm font-medium text-purple-800 dark:bg-purple-900/40 dark:text-purple-300">
             {dict.kids.safeNotice}
           </p>
         </div>

@@ -20,7 +20,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
       <textarea
         ref={ref}
         id={inputId}
-        className={`w-full rounded-lg border bg-white px-3 py-2 text-sm outline-none transition focus:ring-2 focus:ring-emerald-600/40 dark:bg-neutral-900 ${
+        className={`w-full rounded-lg border bg-white px-3 py-2 text-sm outline-none transition focus:ring-2 focus:ring-purple-600/40 dark:bg-neutral-900 ${
           error ? "border-red-500" : "border-neutral-300 dark:border-neutral-700"
         } ${className}`}
         {...rest}

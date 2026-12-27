@@ -33,7 +33,9 @@ export default async function FeedPage({
   const lang = params.lang;
   const dict = await getDictionary(lang);
 
-  const filterLang = searchParams.lang === "en" || searchParams.lang === "ur" ? searchParams.lang : "";
+  // Language separation: the feed only ever shows the current site
+  // language (English mode = English stories, Urdu mode = Urdu stories).
+  const filterLang = lang;
   const filterCategory = searchParams.category?.trim() || "";
   const q = searchParams.q?.trim() || "";
   const page = Math.max(1, parseInt(searchParams.page ?? "1", 10) || 1);
@@ -113,10 +115,10 @@ export default async function FeedPage({
   const hrefForPage = (p: number) => {
     const sp = new URLSearchParams();
     if (q) sp.set("q", q);
-    if (filterLang) sp.set("lang", filterLang);
+    
     if (filterCategory) sp.set("category", filterCategory);
     sp.set("page", String(p));
-    return `/${lang}/feed?${sp.toString()}`;
+    return `/feed?${sp.toString()}`;
   };
 
   return (
@@ -126,7 +128,7 @@ export default async function FeedPage({
           <h1 className="text-3xl font-extrabold">{dict.feed.title}</h1>
           <p className="mt-1 text-neutral-600 dark:text-neutral-300">{dict.feed.subtitle}</p>
         </div>
-        <Link href={`/${lang}/write`}>
+        <Link href="/write">
           <Button>{dict.nav.write}</Button>
         </Link>
       </div>
@@ -149,7 +151,7 @@ export default async function FeedPage({
         <EmptyState
           title={dict.feed.noResults}
           action={
-            <Link href={`/${lang}/write`}>
+            <Link href="/write">
               <Button>{dict.nav.write}</Button>
             </Link>
           }

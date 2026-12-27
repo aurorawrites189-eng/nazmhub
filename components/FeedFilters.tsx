@@ -35,21 +35,18 @@ export function FeedFilters({
   const searchParams = useSearchParams();
 
   const [q, setQ] = useState(searchParams.get("q") ?? "");
-  const [language, setLanguage] = useState(searchParams.get("lang") ?? "");
-  const [category, setCategory] = useState(searchParams.get("category") ?? "");
+    const [category, setCategory] = useState(searchParams.get("category") ?? "");
 
   // Keep the inputs in sync when the user navigates back/forward.
   useEffect(() => {
     setQ(searchParams.get("q") ?? "");
-    setLanguage(searchParams.get("lang") ?? "");
-    setCategory(searchParams.get("category") ?? "");
+        setCategory(searchParams.get("category") ?? "");
   }, [searchParams]);
 
-  const apply = (next: { q: string; language: string; category: string }) => {
+  const apply = (next: { q: string; category: string }) => {
     const params = new URLSearchParams();
     if (next.q.trim()) params.set("q", next.q.trim());
-    if (next.language) params.set("lang", next.language);
-    if (next.category) params.set("category", next.category);
+        if (next.category) params.set("category", next.category);
     params.set("page", "1");
     router.push(`${pathname}?${params.toString()}`);
   };
@@ -58,7 +55,7 @@ export function FeedFilters({
   useEffect(() => {
     const current = searchParams.get("q") ?? "";
     if (q === current) return;
-    const t = setTimeout(() => apply({ q, language, category }), 400);
+    const t = setTimeout(() => apply({ q, category }), 400);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q]);
@@ -77,25 +74,12 @@ export function FeedFilters({
         />
       </div>
       <select
-        aria-label={labels.allLanguages}
-        className={selectClass}
-        value={language}
-        onChange={(e) => {
-          setLanguage(e.target.value);
-          apply({ q, language: e.target.value, category });
-        }}
-      >
-        <option value="">{labels.allLanguages}</option>
-        <option value="en">English</option>
-        <option value="ur">اردو</option>
-      </select>
-      <select
         aria-label={labels.allCategories}
         className={selectClass}
         value={category}
         onChange={(e) => {
           setCategory(e.target.value);
-          apply({ q, language, category: e.target.value });
+          apply({ q, category: e.target.value });
         }}
       >
         <option value="">{labels.allCategories}</option>
@@ -105,7 +89,7 @@ export function FeedFilters({
           </option>
         ))}
       </select>
-      {(q || language || category) && (
+      {(q || category) && (
         <Button variant="ghost" onClick={() => router.push(pathname)}>
           {labels.clearFilters}
         </Button>

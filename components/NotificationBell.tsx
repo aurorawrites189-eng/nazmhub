@@ -112,7 +112,7 @@ export function NotificationBell({ lang, dict }: NotificationBellProps) {
               <button
                 type="button"
                 onClick={markAllRead}
-                className="text-xs font-medium text-emerald-700 hover:underline dark:text-emerald-400"
+                className="text-xs font-medium text-purple-700 hover:underline dark:text-purple-400"
               >
                 {dict.notifications.markAllRead}
               </button>
@@ -135,7 +135,7 @@ export function NotificationBell({ lang, dict }: NotificationBellProps) {
                 </>
               );
               return (
-                <li key={n.id} className={`border-b border-neutral-100 px-4 py-3 last:border-0 dark:border-neutral-800 ${n.is_read ? "" : "bg-emerald-50/60 dark:bg-emerald-950/20"}`}>
+                <li key={n.id} className={`border-b border-neutral-100 px-4 py-3 last:border-0 dark:border-neutral-800 ${n.is_read ? "" : "bg-purple-50/60 dark:bg-purple-950/20"}`}>
                   {link ? (
                     <Link href={link} onClick={() => setOpen(false)} className="block">
                       {body}

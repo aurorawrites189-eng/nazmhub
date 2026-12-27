@@ -77,7 +77,21 @@ export async function generateMetadata({ params: _params }: PageParams): Promise
       .limit(1),
   ]);
   const catName = (cat as { name_en: string } | null)?.name_en ?? null;
-  let title = post.episode_number ? `${baseTitle} — Episode ${post.episode_number}` : baseTitle;
+  // Series name in the title tag too: "<Episode> — <Series> Episode <N>".
+  let seriesName: string | null = null;
+  if (post.series_id && post.episode_number) {
+    const { data: seriesRow } = await supabase
+      .from("series")
+      .select("title")
+      .eq("id", post.series_id)
+      .maybeSingle();
+    seriesName = (seriesRow as { title?: string } | null)?.title ?? null;
+  }
+  let title = post.episode_number
+    ? seriesName
+      ? `${baseTitle} — ${seriesName} Episode ${post.episode_number}`
+      : `${baseTitle} — Episode ${post.episode_number}`
+    : baseTitle;
   if (post.is_kids_approved && catName) {
     title = `${title} — ${catName} Story for Kids in ${langName}`;
   } else if (catName) {
@@ -253,7 +267,7 @@ export default async function PostReaderPage({ params: _params }: PageParams) {
       >
       <ViewCounter postId={post.id} lang={lang} />
 
-      <nav aria-label="breadcrumb" className="mb-4 text-sm text-[#0B5F57] dark:text-[#E9A13B]">
+      <nav aria-label="breadcrumb" className="mb-4 text-sm text-[#6D4C9F] dark:text-[#E9A13B]">
         <Link href="/" className="hover:underline">Home</Link> {" / "}
         <Link href="/series" className="hover:underline">Series</Link>
         {post.episode_number ? ` / Episode ${post.episode_number}` : ""}
@@ -282,11 +296,11 @@ export default async function PostReaderPage({ params: _params }: PageParams) {
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={author.avatar_url}
-              alt={author.display_name ?? author.username}
+              alt={author.display_name ?? author.username} title={author.display_name ?? author.username}
               className="h-12 w-12 rounded-full object-cover"
             />
           ) : (
-            <span aria-hidden className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-xl dark:bg-emerald-950">
+            <span aria-hidden className="flex h-12 w-12 items-center justify-center rounded-full bg-purple-100 text-xl dark:bg-purple-950">
               ✍
             </span>
           )}
@@ -311,7 +325,7 @@ export default async function PostReaderPage({ params: _params }: PageParams) {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={imageUrls[0].url}
-            alt={imageUrls[0].alt_text ?? post.title}
+            alt={imageUrls[0].alt_text ?? post.title} title={imageUrls[0].alt_text ?? post.title}
             className="w-full rounded-2xl object-cover"
             loading="lazy"
           />
@@ -338,7 +352,7 @@ export default async function PostReaderPage({ params: _params }: PageParams) {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={img.url}
-                    alt={img.alt_text ?? post.title}
+                    alt={img.alt_text ?? post.title} title={img.alt_text ?? post.title}
                     className="w-full rounded-2xl object-cover"
                     loading="lazy"
                   />
@@ -384,8 +398,8 @@ export default async function PostReaderPage({ params: _params }: PageParams) {
 
       {(prevEp || nextEp) && (
         <nav className="mt-10 grid gap-3 sm:grid-cols-2">
-          {prevEp ? <Link href={`/posts/${prevEp.slug ?? prevEp.id}`} className="roshni-card p-4 font-bold text-[#0B5F57] dark:text-[#E9A13B]">← Episode {prevEp.episode_number}: {prevEp.title}</Link> : <span />}
-          {nextEp && <Link href={`/posts/${nextEp.slug ?? nextEp.id}`} className="rounded-3xl bg-[#0B5F57] p-4 text-right font-bold text-[#FFF8EC]">Episode {nextEp.episode_number}: {nextEp.title} →</Link>}
+          {prevEp ? <Link href={`/posts/${prevEp.slug ?? prevEp.id}`} className="roshni-card p-4 font-bold text-[#6D4C9F] dark:text-[#E9A13B]">← Episode {prevEp.episode_number}: {prevEp.title}</Link> : <span />}
+          {nextEp && <Link href={`/posts/${nextEp.slug ?? nextEp.id}`} className="rounded-3xl bg-[#6D4C9F] p-4 text-right font-bold text-[#FFF8EC]">Episode {nextEp.episode_number}: {nextEp.title} →</Link>}
         </nav>
       )}
       {related.length > 0 && (
@@ -399,7 +413,7 @@ export default async function PostReaderPage({ params: _params }: PageParams) {
                 <Link
                   href={`/posts/${r.slug ?? r.id}`}
                   lang={r.language}
-                  className="font-medium text-emerald-700 hover:underline dark:text-emerald-400"
+                  className="font-medium text-purple-700 hover:underline dark:text-purple-400"
                 >
                   {r.title}
                 </Link>

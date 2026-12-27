@@ -64,16 +64,18 @@ export default async function DownloadPage({ params: _params }: { params: Promis
   const storageBase = `${(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").replace(/\/$/, "")}/storage/v1/object/public/books`;
 
   const isEnglish = (s: SeriesRow) => (s.language ?? "").toLowerCase().startsWith("en");
+  // Language separation: only the current site language's shelf shows.
   const groups: { key: string; heading: string; items: SeriesRow[] }[] = [
-    { key: "ur", heading: ts.urduSection, items: completed.filter((s) => !isEnglish(s)) },
-    { key: "en", heading: ts.englishSection, items: completed.filter(isEnglish) },
+    lang === "ur"
+      ? { key: "ur", heading: ts.urduSection, items: completed.filter((s) => !isEnglish(s)) }
+      : { key: "en", heading: ts.englishSection, items: completed.filter(isEnglish) },
   ];
 
   return (
-    <div className="bg-gradient-to-b from-indigo-50 via-white to-amber-50 dark:from-neutral-950 dark:via-neutral-950 dark:to-neutral-900">
+    <div className="bg-gradient-to-b from-purple-50 via-white to-amber-50 dark:from-neutral-950 dark:via-neutral-950 dark:to-neutral-900">
       <div className="mx-auto max-w-6xl px-4 py-10">
         <div className="mb-8 text-center">
-          <h1 className="text-4xl font-extrabold text-indigo-800 sm:text-5xl dark:text-indigo-300">{t.title}</h1>
+          <h1 className="text-4xl font-extrabold text-purple-800 sm:text-5xl dark:text-purple-300">{t.title}</h1>
           <p className="mt-3 text-lg text-neutral-600 dark:text-neutral-300">{t.subtitle}</p>
         </div>
 
@@ -90,7 +92,7 @@ export default async function DownloadPage({ params: _params }: { params: Promis
             .filter((g) => g.items.length > 0)
             .map((g) => (
               <section key={g.key} className="mb-12">
-                <h2 className="mb-5 text-2xl font-bold text-indigo-800 dark:text-indigo-300">{g.heading}</h2>
+                <h2 className="mb-5 text-2xl font-bold text-purple-800 dark:text-purple-300">{g.heading}</h2>
                 <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                   {g.items.map((s) => {
                     const pdfUrl = `${storageBase}/${s.id}.pdf`;
@@ -102,14 +104,14 @@ export default async function DownloadPage({ params: _params }: { params: Promis
                       >
                         {s.cover_url && (
                           // eslint-disable-next-line @next/next/no-img-element
-                          <img src={s.cover_url} alt={s.title} className="aspect-[16/9] w-full object-cover" loading="lazy" />
+                          <img src={s.cover_url} alt={s.title} title={s.title} className="aspect-[16/9] w-full object-cover" loading="lazy" />
                         )}
                         <div className="p-6">
                           <div className="flex items-start justify-between gap-2">
-                            <span className="rounded-full bg-indigo-100 px-3 py-1 text-xs font-medium text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-300">
+                            <span className="rounded-full bg-purple-100 px-3 py-1 text-xs font-medium text-purple-800 dark:bg-purple-900/40 dark:text-purple-300">
                               {s.genre ?? "—"}
                             </span>
-                            <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-medium text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">
+                            <span className="rounded-full bg-purple-100 px-3 py-1 text-xs font-medium text-purple-800 dark:bg-purple-900/40 dark:text-purple-300">
                               {t.badge}
                             </span>
                           </div>

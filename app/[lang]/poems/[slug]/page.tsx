@@ -80,7 +80,7 @@ export default async function PoemPage({ params: _params }: PageParams) {
         <p className="font-kids text-sm font-black uppercase tracking-widest text-[#6D4C9F]">
           Kids Poem in English
         </p>
-        <h1 className="mt-2 break-words text-3xl font-extrabold text-[#0B5F57] sm:text-4xl dark:text-emerald-300">
+        <h1 className="mt-2 break-words text-3xl font-extrabold text-[#6D4C9F] sm:text-4xl dark:text-purple-300">
           {poem.en.title}
         </h1>
         <div className="mt-5 space-y-2 text-lg leading-relaxed">
@@ -94,7 +94,7 @@ export default async function PoemPage({ params: _params }: PageParams) {
         <p className="font-kids text-sm font-black text-[#6D4C9F] dark:text-purple-300">
           بچوں کے لیے اردو نظم
         </p>
-        <h2 className="story-urdu mt-2 break-words text-3xl font-bold text-[#0B5F57] dark:text-emerald-300">
+        <h2 className="story-urdu mt-2 break-words text-3xl font-bold text-[#6D4C9F] dark:text-purple-300">
           {poem.ur.title}
         </h2>
         <div className="story-urdu mt-5 text-lg">
@@ -118,7 +118,7 @@ export default async function PoemPage({ params: _params }: PageParams) {
         </div>
         <p className="mt-6 flex flex-wrap gap-3">
           <Link href="/poems" className="rounded-full bg-[#6D4C9F] px-6 py-3 font-kids font-extrabold text-white">All Nazm / Poems</Link>
-          <Link href="/kids" className="rounded-full bg-[#0B5F57] px-6 py-3 font-kids font-extrabold text-white">Kids Stories</Link>
+          <Link href="/kids" className="rounded-full bg-[#6D4C9F] px-6 py-3 font-kids font-extrabold text-white">Kids Stories</Link>
         </p>
       </section>
     </article>

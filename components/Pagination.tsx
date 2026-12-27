@@ -28,7 +28,7 @@ export function Pagination({
 
   const btn =
     "rounded-lg border border-neutral-300 px-3 py-1.5 text-sm dark:border-neutral-700";
-  const active = "bg-emerald-700 text-white border-emerald-700 dark:bg-emerald-600";
+  const active = "bg-purple-700 text-white border-purple-700 dark:bg-purple-600";
 
   return (
     <nav

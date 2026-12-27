@@ -4,14 +4,14 @@ interface StatCardProps {
   label: string;
   value: number | string;
   href?: string;
-  accent?: "emerald" | "amber" | "red" | "sky" | "violet" | "neutral";
+  accent?: "plum" | "amber" | "red" | "fuchsia" | "violet" | "neutral";
 }
 
 const ACCENTS: Record<NonNullable<StatCardProps["accent"]>, string> = {
-  emerald: "border-emerald-200 bg-emerald-50 dark:border-emerald-900 dark:bg-emerald-950/40",
+  plum: "border-purple-200 bg-purple-50 dark:border-purple-900 dark:bg-purple-950/40",
   amber: "border-amber-200 bg-amber-50 dark:border-amber-900 dark:bg-amber-950/40",
   red: "border-red-200 bg-red-50 dark:border-red-900 dark:bg-red-950/40",
-  sky: "border-sky-200 bg-sky-50 dark:border-sky-900 dark:bg-sky-950/40",
+  fuchsia: "border-fuchsia-200 bg-fuchsia-50 dark:border-fuchsia-900 dark:bg-fuchsia-950/40",
   violet: "border-violet-200 bg-violet-50 dark:border-violet-900 dark:bg-violet-950/40",
   neutral: "border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-900",
 };

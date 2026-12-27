@@ -38,7 +38,7 @@ export default function VerifyPage() {
 
       <div className="mt-8 rounded-2xl border border-neutral-200 p-6 text-start dark:border-neutral-800">
         {done ? (
-          <p className="text-sm text-emerald-700 dark:text-emerald-400">
+          <p className="text-sm text-purple-700 dark:text-purple-400">
             {dict.auth.resendDone}
           </p>
         ) : (
@@ -60,7 +60,7 @@ export default function VerifyPage() {
 
       <Link
         href={`/login`}
-        className="mt-6 inline-block text-sm text-emerald-700 hover:underline dark:text-emerald-400"
+        className="mt-6 inline-block text-sm text-purple-700 hover:underline dark:text-purple-400"
       >
         {dict.auth.backToLogin}
       </Link>

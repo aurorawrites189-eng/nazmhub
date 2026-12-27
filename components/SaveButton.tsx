@@ -56,7 +56,7 @@ export function SaveButton({ postId, lang, dict, initialSaved, signedIn }: SaveB
       aria-label={saved ? dict.social.saved : dict.social.save}
       className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition disabled:opacity-60 ${
         saved
-          ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300"
+          ? "bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300"
           : "text-neutral-600 hover:bg-neutral-100 dark:text-neutral-300 dark:hover:bg-neutral-800"
       }`}
     >

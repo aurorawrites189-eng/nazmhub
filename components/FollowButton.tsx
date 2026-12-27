@@ -24,7 +24,7 @@ export function FollowButton({ username, lang, dict, initialFollowing, signedIn,
     return (
       <a
         href={`/login`}
-        className="rounded-lg bg-emerald-700 px-4 py-1.5 text-sm font-medium text-white hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500"
+        className="rounded-lg bg-purple-700 px-4 py-1.5 text-sm font-medium text-white hover:bg-purple-800 dark:bg-purple-600 dark:hover:bg-purple-500"
       >
         {dict.social.follow}
       </a>
@@ -59,7 +59,7 @@ export function FollowButton({ username, lang, dict, initialFollowing, signedIn,
       className={`rounded-lg px-4 py-1.5 text-sm font-medium transition disabled:opacity-60 ${
         following
           ? "bg-neutral-200 text-neutral-800 hover:bg-neutral-300 dark:bg-neutral-800 dark:text-neutral-100 dark:hover:bg-neutral-700"
-          : "bg-emerald-700 text-white hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500"
+          : "bg-purple-700 text-white hover:bg-purple-800 dark:bg-purple-600 dark:hover:bg-purple-500"
       }`}
     >
       {following ? dict.social.following : dict.social.follow}

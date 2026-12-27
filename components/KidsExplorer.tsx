@@ -44,6 +44,7 @@ export function KidsExplorer({
   const [q, setQ] = useState("");
   const [activeCategory, setActiveCategory] = useState<string>("");
   const [fontSize, setFontSize] = useState<KidsFontSize>("m");
+  const [visibleCount, setVisibleCount] = useState(12);
 
   // Restore the reader's preferred text size.
   useEffect(() => {
@@ -127,7 +128,7 @@ export function KidsExplorer({
         <div className="mb-8 flex flex-wrap gap-2">
           <button
             type="button"
-            onClick={() => setActiveCategory("")}
+            onClick={() => { setActiveCategory(""); setVisibleCount(12); }}
             className={`rounded-full px-5 py-2 text-sm font-bold transition ${
               activeCategory === ""
                 ? "bg-violet-600 text-white"
@@ -140,7 +141,7 @@ export function KidsExplorer({
             <button
               key={c.slug}
               type="button"
-              onClick={() => setActiveCategory(c.slug)}
+              onClick={() => { setActiveCategory(c.slug); setVisibleCount(12); }}
               className={`rounded-full px-5 py-2 text-sm font-bold transition ${
                 activeCategory === c.slug
                   ? "bg-violet-600 text-white"
@@ -156,8 +157,9 @@ export function KidsExplorer({
       {filtered.length === 0 ? (
         <EmptyState title={labels.emptyTitle} description={labels.emptyBody} />
       ) : (
+        <>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((story) => (
+          {filtered.slice(0, visibleCount).map((story) => (
             <KidsStoryCard
               key={story.id}
               lang={lang}
@@ -167,6 +169,18 @@ export function KidsExplorer({
             />
           ))}
         </div>
+        {visibleCount < filtered.length && (
+          <div className="mt-8 text-center">
+            <button
+              type="button"
+              onClick={() => setVisibleCount((v) => v + 12)}
+              className="rounded-full bg-[#6D4C9F] px-8 py-3 font-kids text-base font-extrabold text-white transition hover:bg-[#4B2E6B]"
+            >
+              {lang === "ur" ? "مزید کہانیاں دکھائیں" : "Show more stories"} ({filtered.length - visibleCount})
+            </button>
+          </div>
+        )}
+        </>
       )}
     </div>
   );

@@ -72,7 +72,7 @@ export function ReportDialog({ postId, lang, dict, signedIn }: ReportDialogProps
           >
             {state === "done" ? (
               <div className="text-center">
-                <p className="text-lg font-semibold text-emerald-700 dark:text-emerald-400">✓</p>
+                <p className="text-lg font-semibold text-purple-700 dark:text-purple-400">✓</p>
                 <p className="mt-2 text-neutral-700 dark:text-neutral-200">{dict.social.reportSuccess}</p>
                 <Button className="mt-4" onClick={close}>
                   {dict.common.close}

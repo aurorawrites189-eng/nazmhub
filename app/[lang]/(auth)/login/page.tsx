@@ -85,7 +85,7 @@ export default function LoginPage() {
       <div className="mt-6 flex items-center justify-between text-sm">
         <Link
           href={`/reset-password`}
-          className="text-emerald-700 hover:underline dark:text-emerald-400"
+          className="text-purple-700 hover:underline dark:text-purple-400"
         >
           {dict.auth.forgotPassword}
         </Link>
@@ -93,7 +93,7 @@ export default function LoginPage() {
           {dict.auth.noAccount}{" "}
           <Link
             href={`/signup`}
-            className="text-emerald-700 hover:underline dark:text-emerald-400"
+            className="text-purple-700 hover:underline dark:text-purple-400"
           >
             {dict.auth.signupButton}
           </Link>

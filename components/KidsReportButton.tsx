@@ -61,7 +61,7 @@ export function KidsReportButton({
 
   if (sent) {
     return (
-      <p className="rounded-2xl bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-700 dark:bg-emerald-900/20 dark:text-emerald-300">
+      <p className="rounded-2xl bg-purple-50 px-4 py-3 text-sm font-medium text-purple-700 dark:bg-purple-900/20 dark:text-purple-300">
         {labels.reportSent}
       </p>
     );

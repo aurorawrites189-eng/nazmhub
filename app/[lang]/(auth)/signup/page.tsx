@@ -131,7 +131,7 @@ export default function SignupPage() {
         {dict.auth.haveAccount}{" "}
         <Link
           href={`/login`}
-          className="text-emerald-700 hover:underline dark:text-emerald-400"
+          className="text-purple-700 hover:underline dark:text-purple-400"
         >
           {dict.auth.loginButton}
         </Link>
