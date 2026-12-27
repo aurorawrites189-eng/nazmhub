@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Script from "next/script";
-import { Noto_Nastaliq_Urdu } from "next/font/google";
+import { Noto_Nastaliq_Urdu, Fraunces, Inter, Nunito } from "next/font/google";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { SITE, type Locale } from "@/lib/site-config";
@@ -68,7 +68,7 @@ export async function generateMetadata({
   // "x-nazmhub-path" header (see canonical comment above).
   const pageMeta: Record<string, { title: string; description: string }> = {
     "/": {
-      title: "Free Kids Stories & Serials in Urdu & English",
+      title: "Short Moral Stories & Urdu Kahani — Free Kids & Bedtime Stories",
       description:
         "Read free stories in Urdu and English — kids stories, daily serials and community writing. No paywall. New stories every day on NazmHub.",
     },
@@ -201,6 +201,9 @@ export async function generateMetadata({
 // Urdu stories: Noto Nastaliq Urdu, loaded once via next/font so every
 // Urdu story (present and future) renders in Nastaliq on any device,
 // with no extra request per page. Falls back to system Naskh if offline.
+const displayFont = Fraunces({ subsets:["latin"], weight:["600","700","900"], variable:"--font-display", display:"swap" });
+const bodyFont = Inter({ subsets:["latin"], variable:"--font-body", display:"swap" });
+const kidsFont = Nunito({ subsets:["latin"], weight:["700","800","900"], variable:"--font-kids", display:"swap" });
 const urduFont = Noto_Nastaliq_Urdu({
   subsets: ["arabic"],
   weight: ["400", "700"],
@@ -248,7 +251,7 @@ export default async function LangLayout({
       : null;
 
   return (
-    <html lang={lang} dir={localeDirections[lang]} suppressHydrationWarning className={urduFont.variable}>
+    <html lang={lang} dir={localeDirections[lang]} suppressHydrationWarning className={`${urduFont.variable} ${displayFont.variable} ${bodyFont.variable} ${kidsFont.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <Script

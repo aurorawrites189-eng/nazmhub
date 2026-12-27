@@ -9,7 +9,11 @@ const config: Config = {
   darkMode: "class",
   theme: {
     extend: {
+      colors:{paper:"#FFF8EC",teal:{DEFAULT:"#0B5F57"},marigold:"#E9A13B",plum:"#6D4C9F"},
       fontFamily: {
+        display:["var(--font-display)","Fraunces","Georgia","serif"],
+        body:["var(--font-body)","Inter","system-ui","sans-serif"],
+        kids:["var(--font-kids)","Nunito","system-ui","sans-serif"],
         sans: ["system-ui", "-apple-system", "Segoe UI", "Noto Sans", "sans-serif"],
         // Loaded in app/[lang]/layout.tsx via next/font; "Noto Nastaliq Urdu"
         // here is only a fallback if the webfont fails to load.

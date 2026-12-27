@@ -33,12 +33,12 @@ export default async function HomePage({ params: _params }: { params: Promise<{ 
   return (
     <div className="mx-auto max-w-6xl px-4">
       {/* Hero */}
-      <section className="flex flex-col items-center gap-6 py-20 text-center sm:py-28">
+      <section className="roshni-card mt-6 flex flex-col items-center gap-6 px-6 py-16 text-center sm:py-24">
         <p className="text-5xl font-bold text-emerald-800 dark:text-emerald-400" lang="ur">
           {SITE.nameUrdu}
         </p>
         <h1 className="max-w-2xl text-4xl font-extrabold tracking-tight sm:text-5xl">
-          {dict.hero.title}
+          {lang === "ur" ? "مختصر اخلاقی کہانیاں اور اردو کہانی" : "Short Moral Stories & Urdu Kahani for Kids"}
         </h1>
         <p className="max-w-xl text-lg text-neutral-600 dark:text-neutral-300">
           {dict.hero.subtitle}
@@ -76,7 +76,7 @@ export default async function HomePage({ params: _params }: { params: Promise<{ 
                 key={post.id}
                 href={`/posts/${post.slug ?? post.id}`}
                 lang={post.language === "ur" ? "ur" : "en"}
-                className="rounded-2xl border border-neutral-200 p-5 hover:border-emerald-600 dark:border-neutral-800 dark:hover:border-emerald-400"
+                className="roshni-card p-5 transition hover:-translate-y-0.5 hover:border-[#0B5F57] first:sm:col-span-2 first:bg-[#0B5F57] first:text-[#FFF8EC] lg:first:col-span-3"
               >
                 <h3 className="font-semibold">{post.title}</h3>
                 <p className="mt-1 text-xs text-neutral-500 dark:text-neutral-400">
@@ -88,6 +88,20 @@ export default async function HomePage({ params: _params }: { params: Promise<{ 
         </section>
       )}
 
+
+      <section className="pb-16">
+        <h2 className="font-kids text-2xl font-black text-[#6D4C9F]">{lang === "ur" ? "بچوں کا گوشہ" : "Kids Corner by Age"}</h2>
+        <div className="mt-4 flex flex-wrap gap-3">
+          {["Ages 3-5","Ages 6-8","Ages 9-12","Bedtime Stories","Moral Stories"].map((a)=>(
+            <Link key={a} href="/kids" className="rounded-full bg-[#6D4C9F] px-5 py-2.5 font-kids font-extrabold text-white">{a}</Link>
+          ))}
+        </div>
+      </section>
+      <section dir="rtl" lang="ur" className="mb-16 rounded-3xl bg-[#6D4C9F] p-8 text-center text-white">
+        <h2 className="text-3xl font-bold">اردو کہانیاں</h2>
+        <p className="mx-auto mt-2 max-w-xl">بچوں کے لیے اخلاقی کہانیاں، سونے سے پہلے کی کہانیاں اور روزانہ کی قسطیں — بالکل مفت۔</p>
+        <Link href="/feed" className="mt-5 inline-block rounded-full bg-[#E9A13B] px-6 py-3 font-bold text-[#22302E]">کہانیاں پڑھیں</Link>
+      </section>
       {/* Value props */}
       <section className="grid gap-4 pb-20 sm:grid-cols-3">
         {[

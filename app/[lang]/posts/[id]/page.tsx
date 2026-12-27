@@ -26,6 +26,7 @@ import { FollowButton } from "@/components/FollowButton";
 import { ReportDialog } from "@/components/ReportDialog";
 import { CommentSection } from "@/components/CommentSection";
 import { ViewCounter } from "@/components/ViewCounter";
+import { ReaderFontControls } from "@/components/ReaderFontControls";
 
 interface PageParams {
   params: Promise<{ lang: string; id: string }>;
@@ -76,11 +77,11 @@ export async function generateMetadata({ params: _params }: PageParams): Promise
       .limit(1),
   ]);
   const catName = (cat as { name_en: string } | null)?.name_en ?? null;
-  let title = baseTitle;
+  let title = post.episode_number ? `${baseTitle} — Episode ${post.episode_number}` : baseTitle;
   if (post.is_kids_approved && catName) {
-    title = `${baseTitle} — ${catName} Story for Kids in ${langName}`;
+    title = `${title} — ${catName} Story for Kids in ${langName}`;
   } else if (catName) {
-    title = `${baseTitle} — ${catName}`;
+    title = `${title} — ${catName}`;
   }
   const coverPath = (imgs as { storage_path: string }[] | null)?.[0]?.storage_path ?? null;
   const coverUrl = coverPath
@@ -229,6 +230,19 @@ export default async function PostReaderPage({ params: _params }: PageParams) {
     related = (relatedRows ?? []) as { id: string; slug: string | null; title: string; language: string }[];
   }
 
+  const words = String(post.content ?? "").split(/\s+/).filter(Boolean).length;
+  const readingMinutes = Math.max(1, Math.round(words / 180));
+  let prevEp: any = null, nextEp: any = null, twin: any = null;
+  if (post.series_id && post.episode_number) {
+    const { data: eps } = await supabase.from("posts").select("id, slug, title, language, episode_number")
+      .eq("series_id", post.series_id).eq("status", "published")
+      .in("episode_number", [post.episode_number - 1, post.episode_number, post.episode_number + 1]);
+    for (const e of (eps ?? []) as any[]) {
+      if (e.language === post.language && e.episode_number === post.episode_number - 1) prevEp = e;
+      if (e.language === post.language && e.episode_number === post.episode_number + 1) nextEp = e;
+      if (e.language !== post.language && e.episode_number === post.episode_number) twin = e;
+    }
+  }
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -239,11 +253,16 @@ export default async function PostReaderPage({ params: _params }: PageParams) {
       >
       <ViewCounter postId={post.id} lang={lang} />
 
+      <nav aria-label="breadcrumb" className="mb-4 text-sm text-[#0B5F57] dark:text-[#E9A13B]">
+        <Link href="/" className="hover:underline">Home</Link> {" / "}
+        <Link href="/series" className="hover:underline">Series</Link>
+        {post.episode_number ? ` / Episode ${post.episode_number}` : ""}
+      </nav>
       <header>
         <h1 className="text-3xl font-extrabold leading-tight md:text-4xl">{post.title}</h1>
         <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-neutral-500 dark:text-neutral-400">
           {publishedDate && <span>{fillTemplate(dict.reader.publishedOn, { date: publishedDate })}</span>}
-          <span>{fillTemplate(dict.reader.views, { count: post.view_count ?? 0 })}</span>
+          <span>{fillTemplate(dict.reader.views, { count: post.view_count ?? 0 })}</span><span>{readingMinutes} min read</span>{author && <span>By {author.display_name ?? author.username}</span>}
           <span>{fillTemplate(dict.reader.likes, { count: likeCount ?? 0 })}</span>
           {post.language && (
             <span className="rounded-full bg-neutral-100 px-2 py-0.5 text-xs uppercase dark:bg-neutral-800">
@@ -253,8 +272,12 @@ export default async function PostReaderPage({ params: _params }: PageParams) {
         </div>
       </header>
 
+      <div className="mt-4 flex flex-wrap items-center gap-3">
+        <ReaderFontControls />
+        {twin && <Link href={`/posts/${twin.slug ?? twin.id}`} className="rounded-full bg-[#6D4C9F] px-4 py-2 text-sm font-bold text-white">{post.language === "ur" ? "Read in English" : "اردو میں پڑھیں"}</Link>}
+      </div>
       {author && (
-        <div className="mt-6 flex items-center gap-4 rounded-2xl border border-neutral-200 p-4 dark:border-neutral-800">
+        <div className="roshni-card mt-6 flex items-center gap-4 p-4">
           {author.avatar_url ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -298,7 +321,7 @@ export default async function PostReaderPage({ params: _params }: PageParams) {
         </figure>
       )}
 
-      <div className={`prose prose-neutral mt-6 max-w-none dark:prose-invert ${post.language === "ur" ? "story-urdu" : ""}`}>
+      <div id="story-body" className={`prose prose-neutral mt-6 max-w-none text-[1.075rem] leading-8 dark:prose-invert ${post.language === "ur" ? "story-urdu" : ""}`}>
         {bodyParagraphs.map((para: string, i: number) => {
           // Remaining images are spread through the story instead of all
           // sitting at the front: image k goes after roughly k/(count)
@@ -359,6 +382,12 @@ export default async function PostReaderPage({ params: _params }: PageParams) {
       </div>
       {!user && <p className="mt-2 text-sm text-neutral-500">{dict.reader.signInToInteract}</p>}
 
+      {(prevEp || nextEp) && (
+        <nav className="mt-10 grid gap-3 sm:grid-cols-2">
+          {prevEp ? <Link href={`/posts/${prevEp.slug ?? prevEp.id}`} className="roshni-card p-4 font-bold text-[#0B5F57] dark:text-[#E9A13B]">← Episode {prevEp.episode_number}: {prevEp.title}</Link> : <span />}
+          {nextEp && <Link href={`/posts/${nextEp.slug ?? nextEp.id}`} className="rounded-3xl bg-[#0B5F57] p-4 text-right font-bold text-[#FFF8EC]">Episode {nextEp.episode_number}: {nextEp.title} →</Link>}
+        </nav>
+      )}
       {related.length > 0 && (
         <section className="mt-10">
           <h2 className="text-xl font-bold">
