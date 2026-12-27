@@ -15,7 +15,7 @@ export default async function HomePage({ params: _params }: { params: Promise<{ 
   // Latest stories — fetched server-side so the links are in the raw HTML
   // (Google discovers pages by following links; the client-side feed alone
   // leaves the homepage with zero story links).
-  let latest: { id: string; slug: string | null; title: string; language: string }[] = [];
+  let latest: { id: string; slug: string | null; title: string; language: string; cover?: string; alt?: string }[] = [];
   try {
     const supabase = await createClient();
     const { data } = await supabase
@@ -26,6 +26,15 @@ export default async function HomePage({ params: _params }: { params: Promise<{ 
       .order("published_at", { ascending: false })
       .limit(12);
     latest = (data ?? []) as { id: string; slug: string | null; title: string; language: string }[];
+    if (latest.length) {
+      const { data: imgs } = await supabase.from("post_images").select("post_id, storage_path, alt_text").in("post_id", latest.map((x) => x.id)).order("created_at");
+      const seen = new Set<string>();
+      for (const im of (imgs ?? []) as any[]) {
+        if (seen.has(im.post_id)) continue; seen.add(im.post_id);
+        const post: any = latest.find((x) => x.id === im.post_id);
+        if (post) { post.cover = supabase.storage.from("post-images").getPublicUrl(im.storage_path).data.publicUrl; post.alt = im.alt_text; }
+      }
+    }
   } catch {
     latest = [];
   }
@@ -78,6 +87,7 @@ export default async function HomePage({ params: _params }: { params: Promise<{ 
                 lang={post.language === "ur" ? "ur" : "en"}
                 className="roshni-card p-5 transition hover:-translate-y-0.5 hover:border-[#0B5F57] first:sm:col-span-2 first:bg-[#0B5F57] first:text-[#FFF8EC] lg:first:col-span-3"
               >
+                {(post as any).cover && /* eslint-disable-next-line @next/next/no-img-element */ <img src={(post as any).cover} alt={(post as any).alt ?? post.title} title={(post as any).alt ?? post.title} loading="lazy" className="mb-3 h-44 w-full rounded-2xl object-cover" />}
                 <h3 className="font-semibold">{post.title}</h3>
                 <p className="mt-1 text-xs text-neutral-500 dark:text-neutral-400">
                   {post.language === "ur" ? "اردو" : "English"}
@@ -89,6 +99,24 @@ export default async function HomePage({ params: _params }: { params: Promise<{ 
       )}
 
 
+
+      <section className="grid gap-4 pb-16 md:grid-cols-3">
+        <Link href="/kids" className="rounded-3xl bg-gradient-to-br from-[#6D4C9F] to-[#E9A13B] p-7 text-white">
+          <p className="font-kids text-sm font-black uppercase tracking-widest">Kids</p>
+          <h2 className="mt-2 font-kids text-3xl font-black">Rang-Birangi Kahaniyan</h2>
+          <p className="mt-2 text-white/90">Moral & bedtime stories by age — safe, reviewed, free.</p>
+        </Link>
+        <Link href="/series" className="rounded-3xl bg-gradient-to-br from-[#101820] to-[#0B5F57] p-7 text-white">
+          <p className="text-sm font-black uppercase tracking-widest text-[#E9A13B]">Teenagers · Cliffhangers</p>
+          <h2 className="mt-2 text-3xl font-black">The Echo That Came First</h2>
+          <p className="mt-2 text-white/85">Daily episodes. Har episode ke akhir mein aik naya raaz.</p>
+        </Link>
+        <Link href="/feed" className="roshni-card p-7">
+          <p className="text-sm font-black uppercase tracking-widest text-[#0B5F57]">Baray · Urdu & English</p>
+          <h2 className="mt-2 text-3xl font-black">Sukoon Se Parhein</h2>
+          <p className="mt-2 opacity-80">Short moral stories, Urdu kahani aur serials — saaf, bara font, dark mode.</p>
+        </Link>
+      </section>
       <section className="pb-16">
         <h2 className="font-kids text-2xl font-black text-[#6D4C9F]">{lang === "ur" ? "بچوں کا گوشہ" : "Kids Corner by Age"}</h2>
         <div className="mt-4 flex flex-wrap gap-3">
