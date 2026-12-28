@@ -1,23 +1,27 @@
 {
   "about": {
-    "intro": "NazmHub (نظم) is a home for writers and readers in Urdu and English. Publish your stories, articles, essays and poetry — or just come to read.",
+    "intro": "NazmHub (نظم) is a home for original stories, poems and serials in Urdu and English, written and edited by Aurora Writes. Come to read, or publish your own work.",
     "metaTitle": "About — Free Urdu & English Story Platform",
     "sections": [
       {
-        "body": "Write and read in Urdu and English, with full right-to-left support for Urdu. Switch languages anytime — your words stay yours.",
-        "heading": "Two languages, one home"
+        "heading": "Meet Aurora Writes",
+        "body": "NazmHub is created and run by Aurora Writes, a storyteller who writes in English and Urdu. The serial The Echo That Came First (Goonj Jo Pehle Aayi) and the children's poems on this site are her original work, written episode by episode for young readers and families."
       },
       {
-        "body": "Stories, articles, essays, poetry, and everyday thoughts. From a two-line nazm to a long afsana, everything has a place here.",
-        "heading": "What you can publish"
+        "heading": "Why these stories",
+        "body": "Aurora Writes stories because a good kahani teaches without preaching: courage, kindness, patience and honesty, told through characters children can recognise from their own streets, homes and schools. Every story aims to be clean, family-safe and finished with a small, hopeful turn."
       },
       {
-        "body": "A special shelf of stories reviewed by our team before young readers can see them. Safe, simple, and full of wonder.",
-        "heading": "Kids' Corner"
+        "heading": "How children's stories are reviewed",
+        "body": "Stories on the Kids' Corner shelf are read before they are shown to young readers. We check that the language is simple, the content is safe and kind, and the ending is suitable for children. Anything that does not pass stays off the kids' shelf."
       },
       {
-        "body": "We protect original work and keep the space kind: clear rules, human-reviewed moderation, and a fair appeals process.",
-        "heading": "A respectful community"
+        "heading": "Original work only",
+        "body": "NazmHub publishes original writing. Copied or plagiarised work is removed, authors keep the rights to their own words, and readers can report a story from its page if they believe it is not original."
+      },
+      {
+        "heading": "Two languages, one home",
+        "body": "Write and read in Urdu and English, with full right-to-left support for Urdu. Switch languages anytime — your words stay yours."
       }
     ],
     "title": "About NazmHub"

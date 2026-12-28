@@ -19,6 +19,7 @@ import { createClient, createAdminClient } from "@/lib/supabase/server";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { SITE, type Locale } from "@/lib/site-config";
 import { articleJsonLd, excerpt, langCode } from "@/lib/seo";
+import { cleanImageText } from "@/lib/caption-clean";
 import { fillTemplate } from "@/lib/format";
 import { LikeButton } from "@/components/LikeButton";
 import { SaveButton } from "@/components/SaveButton";
@@ -276,7 +277,7 @@ export default async function PostReaderPage({ params: _params }: PageParams) {
         <h1 className="text-3xl font-extrabold leading-tight md:text-4xl">{post.title}</h1>
         <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-neutral-500 dark:text-neutral-400">
           {publishedDate && <span>{fillTemplate(dict.reader.publishedOn, { date: publishedDate })}</span>}
-          <span>{fillTemplate(dict.reader.views, { count: post.view_count ?? 0 })}</span><span>{readingMinutes} min read</span>{author && <span>By {author.display_name ?? author.username}</span>}
+          <span>{fillTemplate(dict.reader.views, { count: post.view_count ?? 0 })}</span><span>{readingMinutes} min read</span>{author && <span>By {/aurora/i.test(`${author.display_name ?? ""} ${author.username ?? ""}`) ? <Link href="/author/aurora-writes" className="font-medium text-[#6D4C9F] hover:underline dark:text-[#E9A13B]">{author.display_name ?? author.username}</Link> : (author.display_name ?? author.username)}</span>}
           <span>{fillTemplate(dict.reader.likes, { count: likeCount ?? 0 })}</span>
           {post.language && (
             <span className="rounded-full bg-neutral-100 px-2 py-0.5 text-xs uppercase dark:bg-neutral-800">
@@ -325,12 +326,12 @@ export default async function PostReaderPage({ params: _params }: PageParams) {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={imageUrls[0].url}
-            alt={imageUrls[0].alt_text ?? post.title} title={imageUrls[0].alt_text ?? post.title}
+            alt={cleanImageText(imageUrls[0].alt_text, post.title)} title={cleanImageText(imageUrls[0].alt_text, post.title)}
             className="w-full rounded-2xl object-cover"
             loading="lazy"
           />
           {imageUrls[0].caption && (
-            <figcaption className="mt-1 text-center text-sm text-neutral-500">{imageUrls[0].caption}</figcaption>
+            <figcaption className="mt-1 text-center text-sm text-neutral-500">{cleanImageText(imageUrls[0].caption, post.title)}</figcaption>
           )}
         </figure>
       )}
@@ -352,12 +353,12 @@ export default async function PostReaderPage({ params: _params }: PageParams) {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={img.url}
-                    alt={img.alt_text ?? post.title} title={img.alt_text ?? post.title}
+                    alt={cleanImageText(img.alt_text, post.title)} title={cleanImageText(img.alt_text, post.title)}
                     className="w-full rounded-2xl object-cover"
                     loading="lazy"
                   />
                   {img.caption && (
-                    <figcaption className="mt-1 text-center text-sm text-neutral-500">{img.caption}</figcaption>
+                    <figcaption className="mt-1 text-center text-sm text-neutral-500">{cleanImageText(img.caption, post.title)}</figcaption>
                   )}
                 </figure>
               ))}

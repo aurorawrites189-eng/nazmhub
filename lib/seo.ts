@@ -52,7 +52,13 @@ export function articleJsonLd(input: ArticleJsonLdInput): Record<string, unknown
     },
   };
   if (input.authorName) {
-    jsonLd.author = { "@type": "Person", name: input.authorName };
+    jsonLd.author = {
+      "@type": "Person",
+      name: input.authorName,
+      ...(/aurora/i.test(input.authorName)
+        ? { url: `${base}/author/aurora-writes` }
+        : {}),
+    };
   }
   if (input.datePublished) {
     jsonLd.datePublished = input.datePublished;

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { cleanImageText } from "@/lib/caption-clean";
 import { publicStorageUrl } from "@/lib/storage";
 import type { KidsFontSize } from "./FontSizeToggle";
 
@@ -54,7 +55,7 @@ export function KidsStoryCard({
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={publicStorageUrl("post-images", story.cover.storage_path)}
-            alt={story.cover.alt_text ?? story.title} title={story.cover.alt_text ?? story.title}
+            alt={cleanImageText(story.cover.alt_text, story.title)} title={cleanImageText(story.cover.alt_text, story.title)}
             className="h-full w-full object-cover"
             loading="lazy"
           />

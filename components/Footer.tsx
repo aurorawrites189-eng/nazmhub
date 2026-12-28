@@ -10,6 +10,9 @@ export function Footer({ dict, locale }: { dict: Dictionary; locale: Locale }) {
           <Link href="/poems" className="hover:text-neutral-700 dark:hover:text-neutral-200">
             {dict.nav.poems}
           </Link>
+          <Link href="/author/aurora-writes" className="hover:text-neutral-700 dark:hover:text-neutral-200">
+            Aurora Writes
+          </Link>
           <Link href="/about" className="hover:text-neutral-700 dark:hover:text-neutral-200">
             {dict.footer.about}
           </Link>

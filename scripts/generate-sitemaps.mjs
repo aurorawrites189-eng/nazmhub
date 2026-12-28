@@ -249,7 +249,8 @@ async function main() {
     ["/kids/fairy-tales", "weekly", "0.8"],
     ["/series", "daily", "0.9"],
     ["/download", "weekly", "0.7"],
-    ["/about", "monthly", "0.5"],
+    ["/about", "monthly", "0.6"],
+    ["/author/aurora-writes", "monthly", "0.6"],
     ["/privacy", "monthly", "0.5"],
     ["/contact", "monthly", "0.5"],
   ];

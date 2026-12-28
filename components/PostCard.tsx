@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { cleanImageText } from "@/lib/caption-clean";
 import { publicStorageUrl } from "@/lib/storage";
 
 export interface PostCardAuthor {
@@ -58,7 +59,7 @@ export function PostCard({
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={publicStorageUrl("post-images", post.cover.storage_path)}
-            alt={post.cover.alt_text ?? post.title} title={post.cover.alt_text ?? post.title}
+            alt={cleanImageText(post.cover.alt_text, post.title)} title={cleanImageText(post.cover.alt_text, post.title)}
             className="h-full w-full object-cover"
             loading="lazy"
           />
